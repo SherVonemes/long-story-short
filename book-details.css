@@ -138,3 +138,4 @@ figure table td:nth-child(2),figure table th:nth-child(2){text-align:right;paddi
   .intro>h1 {letter-spacing:-.035em}
   .chapter-intro>h2 {line-height:1.1;letter-spacing:-.025em}
 }
+.figure-sources {display:grid;justify-items:start;gap:4px;margin:8px 0 12px;color:var(--muted);font:14px/1.4 var(--book-sans);overflow-wrap:anywhere}

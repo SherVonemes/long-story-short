@@ -77,11 +77,27 @@ def fig(key):
   graphic='<div class="bars">'+''.join(f'<div class="bar"><span>{e(t["label"])}</span><span class="track"><i style="width:{t["value"]/maxi*100:.3f}%"></i></span><b>{n(t["value"])}</b></div>' for t in shown)+'</div>'
  elif len(p)==1:graphic=f'<p class="big">{n(p[0]["value"])}</p>'
  else:graphic=plot_line(m)
- table=''.join(f'<tr><td>{e(period_text(t["period"]))} {e(t.get("label",""))}</td><td>{n(t["value"])}</td><td>{source_link(t["source"],"Источник")}</td></tr>' for t in p)
+ source_ids=list(dict.fromkeys(point['source'] for point in p))
+ numbers={key:i for i,key in enumerate(source_ids,1)}
+ mixed=len(source_ids)>1
+ publications=[]
+ for source_id in source_ids:
+  name=sources[source_id]['title']
+  if mixed:name=f'{numbers[source_id]}. {name}'
+  publications.append(source_link(source_id,name))
+ references='<div class="figure-sources">'+''.join(publications)+'</div>'
+ rows=[]
+ for point in p:
+  source_id=point['source']
+  ref=f'<td>{numbers[source_id]}</td>' if mixed else ''
+  period=' '.join(filter(None,[period_text(point['period']),point.get('label','')]))
+  rows.append(f'<tr><td>{e(period)}</td><td>{n(point["value"])}</td>{ref}</tr>')
+ table=''.join(rows)
+ source_header='<th scope="col">№ источника</th>' if mixed else ''
  periods=list(dict.fromkeys(t['period'] for t in p))
  dates=period_text(periods[0])+((' — '+period_text(periods[-1])) if len(periods)>1 else '')
  label=f'{m["unit"]} · {m["territory"]} · {dates}'
- return f'<figure><h3>{e(m["title"])}</h3><div class="unit">{e(label)}</div>{graphic}<details><summary>Значения и методика</summary><p>{e(m["method"])}</p><div class="scroll-table"><table><thead><tr><th>Период</th><th>{e(m["unit"])}</th><th>Публикация</th></tr></thead><tbody>{table}</tbody></table></div></details></figure>'
+ return f'<figure><h3>{e(m["title"])}</h3><div class="unit">{e(label)}</div>{graphic}<details><summary>Значения и методика</summary><p>{e(m["method"])}</p>{references}<div class="scroll-table"><table><thead><tr><th>Период</th><th>{e(m["unit"])}</th>{source_header}</tr></thead><tbody>{table}</tbody></table></div></details></figure>'
 
 
 def ornament(motif, style, viewbox):
@@ -144,7 +160,7 @@ css='''
 css=(R/'book-fonts.css').read_text()+css+(R/'book-details.css').read_text()
 sprite=(R/'book-ornaments.svg').read_text()
 cover=ornament('cover','cover-sign','39 -6 81 101')
-chunks=['<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чувашия экономическая · Статистическая книга</title><style>'+css+'</style><body>'+sprite+'<header><div class="wrap mast"><span class="brand">Long story short.</span><a href="#references">Источники ↓</a></div></header><main><div class="intro wrap"><p class="ey">1870 — 2026</p><h1>Чувашия<br><em>экономическая</em></h1><p>Земля, работа и жизнь на Волге в восьми главах. Переписи и статистические сборники позволяют проследить, как сельский край стал республикой городов и заводов.</p>'+cover+'</div><div class="strip"><nav class="wrap" aria-label="Главы">']
+chunks=['<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чувашия экономическая · Статистическая книга</title><style>'+css+'</style><body>'+sprite+'<header><div class="wrap mast"><span class="brand">Long story short.</span><a href="#references">Источники ↓</a></div></header><main><div class="intro wrap"><p class="ey">1870 — 2026</p><h1>Чувашия<br><em>экономическая</em></h1><p>От уездных городов на Волге до сегодняшних Чебоксар. Восемь глав о том, где жили люди, что выращивали и производили, сколько строили и как менялись цены.</p>'+cover+'</div><div class="strip"><nav class="wrap" aria-label="Главы">']
 for (sid,_,_),label in zip(groups,short):chunks.append(f'<a href="#{sid}">{label}</a>')
 chunks.append('</nav></div><div class="wrap">')
 # A narrow ornamental rule in each of the seven chapter breaks.
@@ -173,17 +189,23 @@ chunks.append('<section class="source-list" id="references"><span class="ey">Б�
 for s in sorted(sources.values(),key=lambda z:z['year'] or 9999):chunks.append(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["title"])}</a><small>{e(s["year"] or "")} · {e(s["author"])}</small></li>')
 chunks.append('</ol></section></div></main>\n<dialog id="context" aria-labelledby="modal-heading">\n <div class="folio">\n  <header class="folio-head"><div class="folio-series"><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div><button type="button" class="close-folio" id="close-context" aria-label="Закрыть контекст">×</button></header>\n  <div id="folio-body" class="folio-main"><div class="plate" id="plate"><img id="photo" alt=""></div>\n   <div class="caption-block" aria-live="polite" aria-atomic="true"><div id="kind"></div><h3 id="caption"></h3><p id="credit"></p><p id="annotation"></p><div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div></div>\n  </div>\n  <footer class="folio-foot"><button type="button" id="zoom" aria-pressed="false">Увеличить</button><div class="folio-nav"><button type="button" id="prev" aria-label="Предыдущий материал"><span aria-hidden="true">←</span> Назад</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий материал">Дальше <span aria-hidden="true">→</span></button></div></footer>\n </div>\n</dialog>\n')
 # Select period evidence. Modern photographs illustrating locations are explicitly dated.
-albums={'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],'zemlya':['oct29','dec29','school','map28'],'eshelony':['evacSheet','shumerlyaAid','warHospitals','warOrder','warPress','warLabour'],'tsekh':['workersSheet','cottonMill','chemicalPhoto','sevenYear','bulldozer'],'volga':['bay87','street87','dam'],'gorod':['street87','bay87','city'],'kvartira':['bay','city'],'tseny':['retail','city','regionalProfile','regionalEst']}
-def page_link(src,title,kind):
- s=sources[src];return dict(title=title,date=str(s['year']),kind=kind,author=s['author'],source=s['url'],licenseUrl='',license='',local='',description=s['note'])
-media['warOrder']=page_link('order',sources['order']['title'],'Архивный документ')
-media['warPress']=page_link('press',sources['press']['title'],'Газетное свидетельство')
-for key in ['shumerlyaAid','warHospitals','warLabour','cottonMill','chemicalPhoto','sevenYear']:
- s=sources[key]
- media[key]=page_link(key,s['title'],s['type'])
-media['cottonMill']['date']='1948–1952'
-media['regionalProfile']=page_link('profile','Экономический профиль Чувашии','Статистический профиль')
-media['regionalEst']=page_link('regionEstimate','Как регион оценивает ВРП за 2025 год','Публикация')
+albums={
+ 'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],
+ 'zemlya':['oct29','dec29','school','map28','hops'],
+ 'eshelony':['evacSheet','shumerlyaAid','warHospitals','hospital3061','order','press'],
+ 'tsekh':['workersSheet','cottonMill','chemicalPhoto','factoryAlbum','bulldozer','cottonSale'],
+ 'volga':['bay87','dam','lowWater'],
+ 'gorod':['firstBuilders','street87','city'],
+ 'kvartira':['bay','quarterPlan','mono'],
+ 'tseny':['retail','riverPort','profile','regionEstimate'],
+}
+for keys in albums.values():
+ for key in keys:
+  if key in media:continue
+  s=sources[key]
+  media[key]=dict(title=s.get('cardTitle',s['title']),date=s.get('cardDate') or str(s['year'] or ''),
+                  kind=s['type'],author=s['author'],source=s['url'],licenseUrl='',license='',
+                  local='',description=s['note'])
 used={k for keys in albums.values() for k in keys};items={}
 for k in sorted(used):
  m=dict(media[k])

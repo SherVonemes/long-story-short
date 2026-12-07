@@ -55,15 +55,16 @@
     "kind": "Фотография"
   },
   "tractor": {
-    "title": "ЛТЗ-60АБ в Музее истории трактора, Чебоксары",
-    "date": "2025",
-    "author": "Александр Сигачёв",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:LTZ-60AB-10_-_01.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8e/LTZ-60AB-10_-_01.jpg",
+    "title": "Краны над будущим тракторным заводом",
+    "date": "1973",
+    "kind": "Архивная фотография",
+    "description": "В Чебоксарах монтируют каркас производственного корпуса. До выпуска первого трактора предприятию оставалось несколько лет.",
+    "author": "Виктор Ершов · МАММ / МДФ · «История России в фотографиях»",
+    "source": "https://russiainphoto.ru/photos/171429/",
+    "original": "https://735606.selcdn.ru/thumbnails/photos/2017/08/18/wkmp4jdkrye2by1j_1024.jpg",
     "local": "assets/photos/tractor.webp",
-    "kind": "Фотография"
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "dam": {
     "title": "Чебоксарская ГЭС со стороны нижнего бьефа",
@@ -96,17 +97,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:View_of_the_city_center_of_Cheboksary.jpg",
     "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/View_of_the_city_center_of_Cheboksary.jpg",
     "local": "assets/photos/city.webp",
-    "kind": "Фотография"
-  },
-  "retail": {
-    "title": "Торговый центр «Каскад», Чебоксары",
-    "date": "24 апреля 2024",
-    "author": "Brateevsky",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%A0%D0%A6_%22%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%22_%D0%B2_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D0%B0%D1%85_%2824.04.2024%29.jpg",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/88/%D0%A2%D0%A0%D0%A6_%22%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%22_%D0%B2_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D0%B0%D1%85_%2824.04.2024%29.jpg",
-    "local": "assets/photos/retail.webp",
     "kind": "Фотография"
   },
   "rittich": {
@@ -280,5 +270,192 @@
     "license": "",
     "licenseUrl": "",
     "description": "В 1950 году больше половины промышленных рабочих были заняты в лесной, деревообрабатывающей и целлюлозно-бумажной отраслях. В 1989-м больше половины приходилось на машиностроение и металлообработку."
+  },
+  "village": {
+    "title": "Запись разговора на сельской улице",
+    "date": "1973",
+    "kind": "Архивная фотография",
+    "description": "У деревянного сруба сидят трое. Участники фольклорной экспедиции взяли в чувашское село тетрадь и катушечный магнитофон.",
+    "author": "Виктор Ершов · МАММ / МДФ · «История России в фотографиях»",
+    "source": "https://russiainphoto.ru/photos/171132/",
+    "original": "https://735606.selcdn.ru/thumbnails/photos/2017/08/18/oxl2yadm28pi7iuh_1024.jpg",
+    "local": "assets/photos/village.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sewing": {
+    "title": "Детская одежда в швейном цехе",
+    "date": "1973",
+    "kind": "Архивная фотография",
+    "description": "Три работницы чебоксарской фабрики разбирают детскую одежду на длинном столе. На снимке видна работа с уже сшитыми вещами.",
+    "author": "Виктор Ершов · МАММ / МДФ · «История России в фотографиях»",
+    "source": "https://russiainphoto.ru/photos/171402/",
+    "original": "https://735606.selcdn.ru/thumbnails/photos/2017/08/18/nynxx8eo3qh6aswk_1024.jpg",
+    "local": "assets/photos/sewing.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "house": {
+    "title": "На балконе нового дома",
+    "date": "1973",
+    "kind": "Архивная фотография",
+    "description": "Жители собрались на балконе дома на проспекте 9-й Пятилетки. Ершов фотографировал новосёлов снаружи, на уровне их глаз.",
+    "author": "Виктор Ершов · МАММ / МДФ · «История России в фотографиях»",
+    "source": "https://russiainphoto.ru/photos/171464/",
+    "original": "https://735606.selcdn.ru/thumbnails/photos/2017/08/18/onymgqhnmopncd1o_1024.jpg",
+    "local": "assets/photos/house.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "shore": {
+    "title": "Прыжок в воду у Чебоксар",
+    "date": "1973",
+    "kind": "Архивная фотография",
+    "description": "На берегу Ершов поймал купальщика вниз головой, за мгновение до погружения. Так выглядел отдых на Волге до пуска Чебоксарской ГЭС.",
+    "author": "Виктор Ершов · МАММ / МДФ · «История России в фотографиях»",
+    "source": "https://russiainphoto.ru/photos/171262/",
+    "original": "https://735606.selcdn.ru/thumbnails/photos/2017/08/18/0yzkhfhvweb1ozni_1024.jpg",
+    "local": "assets/photos/shore.webp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "institute": {
+    "title": "Где готовили агрономов",
+    "date": "1987",
+    "kind": "Архивная фотография",
+    "description": "Чувашский сельскохозяйственный институт выходит фасадом на площадь Ленина в Чебоксарах. Сегодня это площадь Республики.",
+    "author": "Алексей Белобородов · Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Chuvash_Agricultural_Institute_on_Lenin_Square_in_Cheboksary%2C_1987.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Chuvash_Agricultural_Institute_on_Lenin_Square_in_Cheboksary%2C_1987.jpg",
+    "local": "assets/photos/institute.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "quay60": {
+    "title": "У плавучей пристани в Чебоксарах",
+    "date": "1960",
+    "kind": "Архивная фотография",
+    "description": "Двое стоят у сходней двухъярусной пристани. За ними видны открытые галереи со стороны реки. Снимок сохранился на семейной плёнке с подписью «Волга перед Казанью».",
+    "author": "Юрий Шакурин · семейный фотоархив Семёновых и Шакуриных",
+    "source": "https://commons.wikimedia.org/wiki/File:138-29_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D1%8B.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b0/138-29_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D1%8B.jpg",
+    "local": "assets/photos/quay60.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "control": {
+    "title": "За пультом Чебоксарской ГЭС",
+    "date": "30 июля 2010",
+    "kind": "Фотография",
+    "description": "На стене щит с приборами и световыми индикаторами. Этот вид изнутри станции дополняет фотографии плотины и берегов водохранилища.",
+    "author": "Сайга20К · Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch12.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ch12.JPG",
+    "local": "assets/photos/control.webp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "crossing": {
+    "title": "Перекрёсток Карла Маркса и Володарского",
+    "date": "Около 1995",
+    "kind": "Архивная фотография",
+    "description": "Прохожие на углу улицы Карла Маркса в центре Чебоксар. Улица Володарского сейчас носит имя композиторов Воробьёвых.",
+    "author": "Алексей Белобородов · Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheboksary._Karl_Marx_%26_Volodarsky_Streets_crossing._1990s.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/51/Cheboksary._Karl_Marx_%26_Volodarsky_Streets_crossing._1990s.jpg",
+    "local": "assets/photos/crossing.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "cityplan": {
+    "title": "Чебоксары на плане города",
+    "date": "Опубликован в 2011",
+    "kind": "Карта",
+    "description": "От залива к окраинам расходятся улицы. Справа составитель поместил указатель достопримечательностей. Карту опубликовали в марте 2011 года.",
+    "author": "GMM · участники OpenStreetMap",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheboksary_map_ru.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/77/Cheboksary_map_ru.png",
+    "local": "assets/photos/cityplan.webp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "transport": {
+    "title": "Троллейбусные линии Новочебоксарска",
+    "date": "29 апреля 2022",
+    "kind": "Карта",
+    "description": "Линии городского транспорта нанесены на уличную сеть Новочебоксарска. Схема фиксирует маршруты весной 2022 года.",
+    "author": "Артём Светлов · данные © участники OpenStreetMap (ODbL)",
+    "source": "https://commons.wikimedia.org/wiki/File:Novocheboksarsk_trolleybus_map_2022-04.svg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Novocheboksarsk_trolleybus_map_2022-04.svg",
+    "local": "assets/photos/transport.webp",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "streetbus": {
+    "title": "Четвёртый троллейбус у Московского моста",
+    "date": "24 апреля 2024",
+    "kind": "Фотография",
+    "description": "Чебоксары. Троллейбус № 4 подходит к Московскому мосту. За контактными проводами видно, как городская линия проходит сквозь плотную застройку.",
+    "author": "Brateevsky · Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81_%D0%BD%D0%B0_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B5_%E2%84%96_4_%D0%B2_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D0%B0%D1%85_%D0%BF%D0%BE%D0%B4%D1%8A%D0%B5%D0%B7%D0%B6%D0%B0%D0%B5%D1%82_%D0%BA_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC%D1%83_%D0%BC%D0%BE%D1%81%D1%82%D1%83_%2824.04.2024%29.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/42/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81_%D0%BD%D0%B0_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B5_%E2%84%96_4_%D0%B2_%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D0%B0%D1%85_%D0%BF%D0%BE%D0%B4%D1%8A%D0%B5%D0%B7%D0%B6%D0%B0%D0%B5%D1%82_%D0%BA_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC%D1%83_%D0%BC%D0%BE%D1%81%D1%82%D1%83_%2824.04.2024%29.jpg",
+    "local": "assets/photos/streetbus.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sheetpreview": {
+    "title": "Чебоксары и Волга на листе NO 38-12",
+    "date": "Местность на 1998 год · печать 2000",
+    "kind": "Карта",
+    "description": "Чебоксары и Новочебоксарск у южного края листа. Через водохранилище видны дороги и поселения левобережья. Масштаб 1 : 250 000. Карту составили в августе 1999 года и напечатали в марте 2000-го.",
+    "author": "National Imagery and Mapping Agency · собрание карт Perry-Castañeda, Техасский университет",
+    "source": "https://commons.wikimedia.org/wiki/File:NO_38-12_Cheboksary%2C_Russia_%28GeoPDF%29_-_PCL_Map_Collection_-_no-38-12-cheboksary-russia.pdf",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/NO_38-12_Cheboksary%2C_Russia_%28GeoPDF%29_-_PCL_Map_Collection_-_no-38-12-cheboksary-russia.pdf/page1-3840px-NO_38-12_Cheboksary%2C_Russia_%28GeoPDF%29_-_PCL_Map_Collection_-_no-38-12-cheboksary-russia.pdf.jpg",
+    "local": "assets/photos/sheetpreview.webp",
+    "license": "PD",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military"
+  },
+  "chuvashCoin": {
+    "title": "Чувашия на серебряной монете",
+    "date": "25 мая 2020",
+    "kind": "Монета",
+    "description": "На переднем плане — девушка с коромыслом под деревом, на дальнем — река и силуэт промышленного города. Серебряные три рубля к столетию Чувашской автономной области вышли тиражом 3 000 экземпляров.",
+    "author": "Банк России · художник и скульптор реверса Ф. С. Андронов · Санкт-Петербургский монетный двор",
+    "source": "https://www.cbr.ru/cash_circulation/memorable_coins/coins_base/ShowCoins/?cat_num=5111-0424",
+    "original": "https://www.cbr.ru/legacy/PhotoStore/5111-0424r/dzc_output.xml",
+    "local": "assets/photos/chuvashCoin.webp",
+    "license": "Условия Банка России",
+    "licenseUrl": "https://www.cbr.ru/about/",
+    "tileLevel": 10
+  },
+  "aerial": {
+    "title": "Аэродром Чебоксар со спутника",
+    "date": "Публикация 2006 года",
+    "kind": "Спутниковый снимок",
+    "description": "В центре видна длинная взлётно-посадочная полоса, по сторонам — поля и дороги. Год съёмки слоя не указан. Изображение опубликовали в декабре 2006 года.",
+    "author": "NASA World Wind · опубликовано Timvasquez",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheboksary.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cheboksary.jpg",
+    "local": "assets/photos/aerial.webp",
+    "license": "PD",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-WorldWind"
+  },
+  "portPhoto": {
+    "title": "У причала Чебоксарского речного порта",
+    "date": "18 сентября 2020",
+    "kind": "Фотография",
+    "description": "У причала стоит сторожевой корабль «Чебоксары». За ним видны городская набережная и Волга. Здесь показан фрагмент панорамы. По ссылке открывается полный кадр.",
+    "author": "FingerWiki · Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheboksary_River_Port_and_patrol_ship_Cheboksary%2C_18_September_2020.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cheboksary_River_Port_and_patrol_ship_Cheboksary%2C_18_September_2020.jpg",
+    "local": "assets/photos/portPhoto.webp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cropBox": [
+      9050,
+      0,
+      12450,
+      1728
+    ]
   }
 }

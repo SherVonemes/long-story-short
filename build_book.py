@@ -158,13 +158,13 @@ def chapter_opening(st, title):
 
 albums={
  'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],
- 'zemlya':['oct29','dec29','school','map28','hops'],
+ 'zemlya':['village','oct29','dec29','fair84','institute','landAtlas','school','map28','hops'],
  'eshelony':['evacSheet','shumerlyaAid','warHospitals','hospital3061','order','press'],
- 'tsekh':['workersSheet','cottonMill','chemicalPhoto','factoryAlbum','bulldozer','cottonSale'],
- 'volga':['bay87','dam','lowWater'],
- 'gorod':['firstBuilders','street87','city'],
- 'kvartira':['bay','quarterPlan','mono'],
- 'tseny':['retail','riverPort','profile','regionEstimate'],
+ 'tsekh':['tractor','sewing','admin66','workersSheet','cottonMill','chemicalPhoto','factoryAlbum','bulldozer','cottonSale'],
+ 'volga':['quay60','shore','bay87','dam','control','waterLevels','lowWater'],
+ 'gorod':['house','town83','street87','firstBuilders','city','cityplan'],
+ 'kvartira':['crossing','alatyr94','sheetpreview','aerial','bay','quarterPlan','mono'],
+ 'tseny':['chuvashCoin','relayShop','portPhoto','riverPort','transport','streetbus','tractorToday','profile','regionEstimate'],
 }
 
 comparisons={

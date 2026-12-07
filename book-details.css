@@ -139,3 +139,104 @@ figure table td:nth-child(2),figure table th:nth-child(2){text-align:right;paddi
   .chapter-intro>h2 {line-height:1.1;letter-spacing:-.025em}
 }
 .figure-sources {display:grid;justify-items:start;gap:4px;margin:8px 0 12px;color:var(--muted);font:14px/1.4 var(--book-sans);overflow-wrap:anywhere}
+
+/* The cover translates a census proportion into a woven unit chart. */
+:root {--paper:#fbf8f1;--ink:#253431;--red:#953e30;--muted:#555e57;--line:#c9c4b8;--teal:#27665e;--ochre:#85651f;--wash:#f3efe5}
+.book-cover {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.76fr);gap:clamp(36px,6vw,86px);align-items:center;padding-block:clamp(38px,5.4vw,82px)}
+.cover-text h1 {font-size:clamp(61px,7vw,100px);font-weight:640;letter-spacing:-.061em;line-height:.98;margin:16px 0 24px}
+.cover-text h1 em {color:var(--red);font-size:.84em;letter-spacing:-.055em}
+.cover-lead {max-width:48ch;font:clamp(18px,1.75vw,23px)/1.48 var(--book-serif)}
+.cover-plate {min-width:0;display:grid;justify-items:center;gap:21px}
+.cover-plate .cover-sign {width:clamp(59px,7.8vw,98px);height:auto}
+.frontispiece {display:block;width:100%;text-decoration:none;border-block:1px solid #aa9d8a;padding:10px 0 9px}
+.front-title,.sample>div {display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.front-title {font:600 16px/1.26 var(--book-serif)}
+.front-title span {color:var(--red);font:20px/1 var(--book-sans)}
+.samples {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:12px 0 4px}
+.sample span,.frontispiece small {font:13px/1.4 var(--book-sans);color:var(--muted)}
+.sample b {font:600 16px/1 var(--book-sans);font-variant-numeric:tabular-nums}
+.sample svg {width:100%;height:auto;margin:5px 0}
+.frontispiece:focus-visible,.exhibit-link:focus-visible,.ctx:focus-visible,.period-control input:focus-visible {outline:2px solid var(--red);outline-offset:3px}
+.strip {border-color:#9c978a;background:var(--paper)}
+nav a {display:flex;align-items:center;height:100%;border-bottom:2px solid transparent;padding-top:2px}
+nav a[aria-current] {color:var(--red);border-bottom-color:currentColor}
+.chapter {padding-block:clamp(32px,3.8vw,54px)}
+.chapter-intro .lead {max-width:57ch;font-size:clamp(17px,1.6vw,22px)}
+.chapter-intro>h2 {font-size:clamp(36px,4.4vw,61px);text-wrap:balance}
+.spread {display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,.95fr);align-items:start;gap:clamp(25px,4.1vw,60px);padding-top:18px;margin-top:30px;border-top:1px solid #aa9f90}
+.chapter-intro+.spread,.asof+.spread {border-top:2px solid var(--red);margin-top:27px}
+.spread-figure,.margin-copy,.time-chart {min-width:0}
+.spread-figure>figure>h3,.plots figure>h3 {font-weight:620;font-size:clamp(21px,2.1vw,29px);line-height:1.13;letter-spacing:-.028em;text-wrap:pretty}
+.unit {font:14px/1.35 var(--book-sans);margin:7px 0 11px}
+.margin-copy {padding:4px 0 6px clamp(13px,1.7vw,23px);border-left:1px solid var(--line);font:clamp(16px,1.27vw,19px)/1.55 var(--book-serif)}
+.margin-copy h3 {margin:0 0 8px;font:400 clamp(22px,2.1vw,30px)/1.12 var(--book-serif);letter-spacing:-.027em}
+.margin-copy p {margin:0 0 9px}
+.text-break {padding-top:18px;border-top:1px solid var(--line);margin-top:25px}
+.text-break .margin-copy {max-width:78ch;border:0;padding:0}
+.exhibit-link {background:none;border:0;display:flex;align-items:baseline;gap:8px;cursor:pointer;text-align:left;color:var(--red);font:580 15px/1.33 var(--book-sans);padding:7px 0}
+.exhibit-link:hover {text-decoration:underline;text-underline-offset:.2em}
+.exhibit-link span {flex:none;font:17px/1 var(--book-sans)}
+figure {container-type:inline-size}
+figure .table-series h4 {font:600 16px/1.25 var(--book-sans);margin:12px 0 3px}
+figure details .table-series p {margin:4px 0;font:14px/1.45 var(--book-sans)}
+.table-series+.table-series {margin-top:18px;border-top:1px solid var(--line)}
+figure .time-plot {display:block;width:100%;height:auto;max-height:300px;cursor:crosshair;touch-action:pan-y}
+.time-plot text {font:clamp(10px,calc(26px - 1.8cqw),19px) var(--book-sans);fill:var(--muted)}
+.time-plot .grid {stroke:#d2cdbf;stroke-width:.7;vector-effect:non-scaling-stroke}
+.time-plot .baseline {fill:none;stroke:#928b7f;stroke-width:1;vector-effect:non-scaling-stroke}
+.s0 {--series:var(--red)} .s1 {--series:var(--teal)} .s2 {--series:var(--ochre)}
+.time-plot .pen {fill:none;stroke:var(--series);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.time-plot .dash {stroke-dasharray:4 4}
+.time-plot .dot {fill:var(--series)}
+.time-plot .estimate-dot,.time-plot .selected-point {fill:var(--paper);stroke:var(--series);stroke-width:1.8}
+.time-plot .cursor {fill:none;stroke:#837e73;stroke-width:.8;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.reading {display:flex;flex-wrap:wrap;column-gap:13px;row-gap:5px;align-items:baseline;margin:12px 0 1px;font:15px/1.4 var(--book-sans);font-variant-numeric:tabular-nums}
+.read-date {color:var(--ink);font-weight:700}
+.legend {display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+.legend-item {display:inline-flex;align-items:baseline;gap:4px}
+.legend-item i {width:7px;height:7px;background:var(--series);border-radius:50%;align-self:center;flex:none}
+.legend-item.s1 i {border-radius:0}.legend-item.s2 i {border-radius:0;transform:rotate(45deg)}
+.legend-item b,.difference b {font-weight:650}
+.difference {color:var(--muted);font-size:14px}
+.period-control {display:flex;gap:13px;align-items:center;margin:0 0 5px;color:var(--muted);font:13px/1.25 var(--book-sans)}
+.period-control[hidden]{display:none}
+.period-control input {flex:1;min-width:35px;height:27px;accent-color:var(--red);cursor:pointer}
+.period-control input[type=range] {appearance:none;background:transparent}
+.period-control input::-webkit-slider-runnable-track {height:2px;background:#b8ad9a}
+.period-control input::-webkit-slider-thumb {appearance:none;width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--paper);border:2px solid var(--red)}
+.period-control input::-moz-range-track {height:2px;background:#b8ad9a}
+.period-control input::-moz-range-thumb {width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--red)}
+.more {border-block:1px solid var(--line);margin-top:24px}
+.more + .more {margin-top:0;border-top:0}
+.more>summary {padding:13px 0;font:600 17px/1.35 var(--book-sans)}
+.more>summary small {font:14px var(--book-sans);color:var(--muted);margin-left:5px}
+.plots {margin:10px 0 22px}
+.plots>figure:first-child:nth-last-child(3){grid-column:auto}
+.plots>figure {border-top:1px solid var(--line);padding-top:12px}
+.bar {grid-template-columns:minmax(0,1.1fr) minmax(0,1.45fr) auto;font-size:15px;font-variant-numeric:tabular-nums}
+.track {height:7px;align-self:center;background:#e6e0d4}
+.bar b {min-width:3ch;text-align:right}
+.source-shelf {border-top:1px solid var(--line);padding:8px 0}
+.source-shelf summary {font-weight:600}.source-shelf ol {margin:8px 0 18px}
+@media(min-width:950px){.cover-text h1 {margin-block:14px 18px}.cover-plate {padding-left:17px;border-left:1px solid var(--line)}}
+@media(max-width:740px){
+ .spread {grid-template-columns:minmax(0,1fr);gap:16px;margin-top:23px}
+ .margin-copy {padding-left:13px;max-width:59ch}
+ .margin-copy h3 {font-size:22px}.exhibit-link {min-height:36px}
+ .book-cover {grid-template-columns:minmax(0,1fr);gap:23px;padding-block:29px 25px}
+ .cover-text h1 {font-size:clamp(49px,10.8vw,76px);margin:10px 0 14px}
+ .cover-lead {font-size:18px}
+ .cover-plate {grid-template-columns:53px minmax(0,1fr);gap:18px;align-items:center}
+ .cover-plate .cover-sign {width:48px}
+ .samples {gap:16px;margin:6px 0 1px}
+ .sample svg {max-height:24px;margin:2px 0}
+ .front-title {font-size:15px}.frontispiece small {font-size:11px}
+ .frontispiece {padding:6px 0}.sample b {font-size:14px}
+ .reading {font-size:14px}.difference {font-size:13px}
+ .more>summary {font-size:16px}.time-plot .pen {stroke-width:1.9}
+}
+@media(max-width:360px){.cover-plate {grid-template-columns:37px minmax(0,1fr);gap:12px}.cover-plate .cover-sign{width:37px}.cover-text h1 {font-size:47px}}
+.cover-plate .cover-sign {grid-area:auto}
+.strip nav {scrollbar-width:none}
+.strip nav::-webkit-scrollbar {display:none}
+html {scroll-behavior:auto}

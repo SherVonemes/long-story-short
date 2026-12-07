@@ -88,6 +88,13 @@ def ornament(motif, style, viewbox):
  return (f'<svg class="{style}" viewBox="{viewbox}" aria-hidden="true" focusable="false">'
          f'<use href="#orn-{motif}"></use></svg>')
 
+def chapter_divider(motif):
+ tip=(f'<svg class="divider-tip" viewBox="0 0 56 44" preserveAspectRatio="none" focusable="false">'
+      f'<use href="#orn-tip-{motif}"></use></svg>')
+ return (f'<div class="chapter-divider divider-{motif}" aria-hidden="true">{tip}'
+         f'<svg class="divider-run" focusable="false"><rect width="100%" height="44" '
+         f'fill="url(#orn-divider-{motif})"/></svg>{tip}</div>')
+
 
 def chapter_opening(st, title):
  sid=st['id']
@@ -97,6 +104,13 @@ def chapter_opening(st, title):
          f'<button class="ctx" data-context="{sid}"><span class="plus" aria-hidden="true">+</span>Контекст эпохи</button></div>'
          f'<h2>{e(title)}</h2><p class="lead">{e(st["lead"])}</p>'
          +ornament(sid,'chapter-sign',viewbox)+'</div>')
+
+def chapter_passage(st, number):
+ heading,body=st['parts'][number]
+ references=st['partSources'][number]
+ links=' · '.join(source_link(key,sources[key].get('short',sources[key]['title'])) for key in references)
+ return (f'<div class="chapter-passage"><h3>{e(heading)}</h3><p>{e(body)}</p>'
+         f'<div class="passage-sources">{links}</div></div>')
 
 
 def modern_chapter(st):
@@ -116,14 +130,14 @@ def modern_chapter(st):
 groups=[
  ('uezdy','Земля до границ республики',['district','town','men','women']),
  ('zemlya','Что давал гектар земли',['grain','potY','potato','grainYear','potatoYear','potYYear','orchard','pressPrice']),
- ('eshelony','Предприятия, которые приехали по железной дороге',['evac','wagon']),
- ('tsekh','Республика заводов',['steel','textile','forklift','hosiery','loom','dyes','wood','timber','brick','paper']),
+ ('eshelony',stories['eshelony']['title'],['evacPeople','evac','wagon']),
+ ('tsekh',stories['tsekh']['title'],['textile','forestWorkers','machineWorkers','steel','forklift','hosiery','loom','dyes','wood','timber','brick','paper']),
  ('volga','Волга становится источником энергии',['power','units']),
  ('gorod','Когда Чувашия стала городской?',['share','urban','rural','pop']),
  ('kvartira','Где жить и как живётся',['housing','flats','schools','optim','life','safe','well']),
  ('tseny','Что производит республика и как меняются цены',['real','sectors','infl','grp','grp_pc','ipi','ipiAnnual','basic','food','produce','goods','services','mom','bank','inflRF','manufact','realWage','depositGrowth','retailTrade','now26','sectors21'])]
 assert set(a for _,_,li in groups for a in li)==set(metrics)
-short=['Уезды','Земля','Эвакуация','Заводы','Волга','Город','Жильё','Цены']
+short=['Уезды','Земля','Эвакуация','Промышленность','Волга','Город','Жильё','Цены']
 css='''
 :root{--ink:#28363c;--red:#963c31;--muted:#535b59;--line:#c7c3b9;--paper:#fcfaf5;--white:#fffefa;--book-sans:"Source Sans 3 Variable","Helvetica Neue",Arial,sans-serif;--book-serif:"PT Serif",Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 var(--book-sans)}.wrap{max-width:1220px;margin:auto;padding:0 clamp(19px,4vw,70px)}header{border-bottom:1px solid var(--ink)}.brand{font-weight:bold;font-size:23px;letter-spacing:-.06em}.mast{display:flex;align-items:center;justify-content:space-between;min-height:64px}.mast a{font-size:15px}a{color:inherit;text-underline-offset:.2em}.strip{position:sticky;top:0;z-index:2;background:var(--paper);border-block:1px solid var(--ink)}nav{display:flex;gap:26px;overflow:auto;align-items:center;height:48px;white-space:nowrap;scrollbar-width:thin}nav a{text-decoration:none;font-size:14px}nav a:hover,a:hover,summary:hover{color:var(--red)}h1,h2,h3,p,figure{margin:0}h1{font:660 clamp(46px,7vw,100px)/.96 var(--book-sans);letter-spacing:-.045em;margin:19px 0 24px}h1 em{font:italic .89em/1.05 var(--book-serif);letter-spacing:-.045em}.intro{padding-block:52px 38px}.intro p{max-width:740px;font:clamp(19px,1.8vw,25px)/1.48 var(--book-serif)}.ey,.unit{font-size:13px;color:var(--muted)}.ey{color:var(--red);font-weight:bold;letter-spacing:.13em;text-transform:uppercase}.chapter{padding:58px 0 52px;border-bottom:1px solid var(--ink)}.chaphead{display:flex;align-items:center;justify-content:space-between;gap:15px}h2{max-width:1030px;font:400 clamp(36px,4.9vw,67px)/1.07 var(--book-serif);letter-spacing:-.035em;margin:17px 0 14px}.lead{max-width:820px;font:clamp(18px,1.75vw,23px)/1.5 var(--book-serif)}.ctx,.ctrl{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.ctx{font-size:14px;white-space:nowrap}.plus{display:inline-grid;place-items:center;border:1px solid currentColor;width:23px;height:23px;border-radius:50%;font-size:19px;line-height:1}.ctx:hover,.ctrl:hover{color:var(--red)}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;row-gap:36px;margin-top:30px}.plots>figure{border-top:2px solid var(--ink);padding-top:12px}.plots>figure:only-child{grid-column:1/-1}.plots>figure:first-child:nth-last-child(3){grid-column:1/-1}.plots>figure:first-child:nth-last-child(3)>svg{max-height:300px}h3{font-weight:620;font-size:clamp(22px,2.15vw,30px);letter-spacing:-.018em;line-height:1.15}.unit{margin:5px 0 13px}.bars{margin:17px 0}.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:14px}.track{height:11px}.track i{display:block;height:100%;background:var(--red)}svg{display:block;width:100%;max-height:260px}svg text{font:13px var(--book-sans);fill:var(--muted)}.grid{fill:none;stroke:var(--line);stroke-width:1}.series{fill:none;stroke:var(--red);stroke-width:3}figure svg circle{fill:var(--red)}.big{font-size:48px;font-weight:bold;color:var(--red)}summary{cursor:pointer;padding:9px 0;font-size:14px}.more{border-bottom:1px solid var(--line);padding:9px 0;margin:20px 0 0}.more>summary{font-size:18px;font-weight:bold}.note{font:clamp(18px,1.6vw,21px)/1.6 var(--book-serif);max-width:790px;margin-top:26px}.source-list{padding-block:40px 70px}.source-list li{margin:12px 0}.source-list small{display:block;color:var(--muted)}details p{font-size:14px;line-height:1.5;margin:6px 0 12px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-top:1px solid var(--line);padding:5px;text-align:left}dialog{border:1px solid var(--ink);background:var(--white);color:var(--ink);padding:0;width:min(90vw,1020px);max-height:89vh}dialog::backdrop{background:#14201cc2}.dtop,.dfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:12px}.dtop{border-bottom:1px solid var(--line)}.dfoot{border-top:1px solid var(--line)}.item{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;padding:22px}.item img{max-height:55vh;width:100%;height:auto;object-fit:contain;align-self:center}.item div{align-self:center}.item h3{font:28px/1.1 var(--book-serif);margin:12px 0}.item p{font-size:14px;margin:12px 0}.credit{color:var(--muted)}.ctrl:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--red)}@media(max-width:680px){.intro{padding-block:32px}.chapter{padding-block:36px}.plots,.item{grid-template-columns:1fr}.plots{gap:20px}.item img{max-height:36vh}.chaphead{align-items:flex-start}.ctx{white-space:normal;text-align:left}.brand{font-size:19px}.mast a{font-size:13px}dialog{width:95vw}.dtop,.dfoot,.item{padding:12px 14px}.item{gap:8px}.item h3{font-size:23px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
@@ -138,27 +152,36 @@ chapter_bands={'zemlya':'diamonds','eshelony':'steps','tsekh':'coins','volga':'d
                'gorod':'steps','kvartira':'diamonds','tseny':'coins'}
 for sid,title,rows in groups:
  if sid in chapter_bands:
-  band=ornament('divider-'+chapter_bands[sid],'divider-sign','0 0 216 29')
-  chunks.append('<div class="chapter-divider" aria-hidden="true">'+band+'</div>')
+  chunks.append(chapter_divider(chapter_bands[sid]))
  st=stories[sid]
  if sid=='tseny':
   chunks.append(modern_chapter(st))
   continue
- first=rows[:3];rest=rows[3:]
- chunks.append(chapter_opening(st,title)+'<div class="plots">')
+ visible=2 if sid=='eshelony' else 3
+ first=rows[:visible];rest=rows[visible:]
+ chunks.append(chapter_opening(st,title))
+ if 'partSources' in st:chunks.append(chapter_passage(st,0))
+ chunks.append('<div class="plots">')
  chunks.extend(map(fig,first));chunks.append('</div>')
- chunks.append(f'<p class="note">{e(st["parts"][0][1])}</p>')
+ if 'partSources' in st:
+  chunks.extend(chapter_passage(st,i) for i in range(1,len(st['parts'])))
+ else:
+  chunks.append(f'<p class="note">{e(st["parts"][0][1])}</p>')
  if rest:chunks.append('<details class="more"><summary>Ещё показатели этой главы ('+str(len(rest))+')</summary><div class="plots">'+''.join(map(fig,rest))+'</div></details>')
  chunks.append('</section>')
 chunks.append('<section class="source-list" id="references"><span class="ey">Библиография</span><h2>Источники</h2><ol>')
 for s in sorted(sources.values(),key=lambda z:z['year'] or 9999):chunks.append(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["title"])}</a><small>{e(s["year"] or "")} · {e(s["author"])}</small></li>')
 chunks.append('</ol></section></div></main>\n<dialog id="context" aria-labelledby="modal-heading">\n <div class="folio">\n  <header class="folio-head"><div class="folio-series"><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div><button type="button" class="close-folio" id="close-context" aria-label="Закрыть контекст">×</button></header>\n  <div id="folio-body" class="folio-main"><div class="plate" id="plate"><img id="photo" alt=""></div>\n   <div class="caption-block" aria-live="polite" aria-atomic="true"><div id="kind"></div><h3 id="caption"></h3><p id="credit"></p><p id="annotation"></p><div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div></div>\n  </div>\n  <footer class="folio-foot"><button type="button" id="zoom" aria-pressed="false">Увеличить</button><div class="folio-nav"><button type="button" id="prev" aria-label="Предыдущий материал"><span aria-hidden="true">←</span> Назад</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий материал">Дальше <span aria-hidden="true">→</span></button></div></footer>\n </div>\n</dialog>\n')
 # Select period evidence. Modern photographs illustrating locations are explicitly dated.
-albums={'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],'zemlya':['oct29','dec29','school','map28'],'eshelony':['warOrder','warPress'],'tsekh':['industryBook','bulldozer'],'volga':['bay87','street87','dam'],'gorod':['street87','bay87','city'],'kvartira':['bay','city'],'tseny':['retail','city','regionalProfile','regionalEst']}
+albums={'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],'zemlya':['oct29','dec29','school','map28'],'eshelony':['evacSheet','shumerlyaAid','warHospitals','warOrder','warPress','warLabour'],'tsekh':['workersSheet','cottonMill','chemicalPhoto','sevenYear','bulldozer'],'volga':['bay87','street87','dam'],'gorod':['street87','bay87','city'],'kvartira':['bay','city'],'tseny':['retail','city','regionalProfile','regionalEst']}
 def page_link(src,title,kind):
  s=sources[src];return dict(title=title,date=str(s['year']),kind=kind,author=s['author'],source=s['url'],licenseUrl='',license='',local='',description=s['note'])
-war=[k for k,s in sources.items() if s['year']==1941];press=[k for k,s in sources.items() if s['year']==1942]
-media['warOrder']=page_link(war[0],sources[war[0]]['title'],'Архивный документ');media['warPress']=page_link(press[0],sources[press[0]]['title'],'Газетное свидетельство');media['industryBook']=page_link('sov',sources['sov']['title'],'Статистический сборник')
+media['warOrder']=page_link('order',sources['order']['title'],'Архивный документ')
+media['warPress']=page_link('press',sources['press']['title'],'Газетное свидетельство')
+for key in ['shumerlyaAid','warHospitals','warLabour','cottonMill','chemicalPhoto','sevenYear']:
+ s=sources[key]
+ media[key]=page_link(key,s['title'],s['type'])
+media['cottonMill']['date']='1948–1952'
 media['regionalProfile']=page_link('profile','Экономический профиль Чувашии','Статистический профиль')
 media['regionalEst']=page_link('regionEstimate','Как регион оценивает ВРП за 2025 год','Публикация')
 used={k for keys in albums.values() for k in keys};items={}

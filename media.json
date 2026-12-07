@@ -256,5 +256,29 @@
     "original": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%D0%A7%D0%B5%D0%B1%D0%BE%D0%BA%D1%81%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B2%D0%B5%D1%82_%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D1%85_%D0%B8_%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%B4%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D0%BE%D0%B2.jpg",
     "local": "assets/photos/council.webp",
     "kind": "Фотография"
+  },
+  "evacSheet": {
+    "title": "Сколько людей приняла Чувашия",
+    "date": "15 апреля 1942",
+    "kind": "Фрагмент публикации",
+    "author": "ГИА ЧР · сводка, документ № 30 · печатная публикация 2015 года, с. 71",
+    "source": "https://docs.historyrussia.org/ru/nodes/289584",
+    "original": "https://docs.historyrussia.org/ru/nodes/289584",
+    "local": "assets/photos/evacuation-report-1942.webp",
+    "license": "",
+    "licenseUrl": "",
+    "description": "В сводке учтены 63 785 человек. Отдельная строка — 27 866 детей до 15 лет. Здесь показан фрагмент печатной публикации. В архивном просмотрщике доступны и следующие листы документа."
+  },
+  "workersSheet": {
+    "title": "Кем работали на предприятиях Чувашии",
+    "date": "1940–1989 · издание 1990 года",
+    "kind": "Фрагмент публикации",
+    "author": "Чувашское республиканское управление статистики · «Чувашия за 70 лет», с. 62",
+    "source": "https://elbib.nbchr.ru/lib_files/0/econ_0_0000131.pdf#page=66",
+    "original": "https://elbib.nbchr.ru/lib_files/0/econ_0_0000131.pdf#page=66",
+    "local": "assets/photos/industry-workers-1990.webp",
+    "license": "",
+    "licenseUrl": "",
+    "description": "Каждый столбец — год, каждая строка — отрасль. За 100% приняты все рабочие промышленности. В 1950 году больше половины из них работали в лесном комплексе, в 1989-м больше половины — в машиностроении и металлообработке."
   }
 }

@@ -6,13 +6,6 @@
       <path d="m-3-51 3-3 3 3-3 3Z" fill="#313944"/>
       <path d="m14-21 3-3 3 3-3 3Z" fill="#b68e49"/>
     </g>
-    <g id="orn-trim">
-      <path fill="none" stroke="#aa3b29" stroke-width="2.4" d="m0 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Z"/>
-      <path fill="#383940" d="m4 0 2-2 2 2-2 2Zm12 0 2-2 2 2-2 2Zm12 0 2-2 2 2-2 2Z"/>
-    </g>
-    <pattern id="orn-band" patternUnits="userSpaceOnUse" width="36" height="16">
-      <use href="#orn-trim" transform="translate(0 8)"/>
-    </pattern>
     <!-- Tree of Life and three suns adapted from E. Yuriev’s 1992 arms.
          https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Chuvashia.svg -->
     <g id="orn-cover" fill="#87392f">
@@ -25,17 +18,23 @@
       <polygon points="74.53,5.22 74.53,0.24 79.5,5.22 84.43,0.24 84.43,5.22 89.4,5.22 84.43,10.15 89.4,15.12 84.43,15.12 84.43,20.05 79.5,15.12 74.53,20.05 74.53,15.12 69.6,15.12 74.53,10.15 69.6,5.22 "/>
       <polygon points="50.12,5.22 50.12,0.29 55.05,5.22 60.02,0.29 60.02,5.22 64.95,5.22 60.02,10.19 64.95,15.12 60.02,15.12 60.02,20.09 55.05,15.12 50.12,20.09 50.12,15.12 45.15,15.12 50.12,10.19 45.15,5.22 "/>
     </g>
-    <g id="orn-divider-diamonds">
-      <path d="M0 5h216m-216 19h216" fill="none" stroke="#ad6952" stroke-width=".8"/>
-      <path fill="url(#orn-band)" d="M0 0h216v16H0z" transform="translate(0 6.5)"/>
-    </g>
-    <pattern id="orn-stair-repeat" width="36" height="22" patternUnits="userSpaceOnUse">
-      <path d="M0 15h5v-4h5V7h5V3h6v4h5v4h5v4h5" fill="none" stroke="#944332" stroke-width="1.85"/>
-      <path d="m15 15 3-3 3 3-3 3Z" fill="#78736b"/>
+    <!-- Each tile meets its terminal on the same thread, y=22. -->
+    <pattern id="orn-divider-diamonds" patternUnits="userSpaceOnUse" width="28" height="44">
+      <path d="M0 22h4l10-6.5L24 22l-10 6.5L4 22m20 0h4" fill="none" stroke="#974539" stroke-width="1.5"/>
+      <path d="m11.3 22 2.7-2 2.7 2-2.7 2Z" fill="#846d5c"/>
     </pattern>
-    <g id="orn-divider-steps">
-      <path d="M0 0h216v22H0z" transform="translate(0 3)" fill="url(#orn-stair-repeat)"/>
-      <path d="M0 22h216" fill="none" stroke="#a68569" stroke-width=".85"/>
+    <g id="orn-tip-diamonds">
+      <path d="M56 22H34c-8 0-13-3-17-9-3-4.6-5.8-7-9-6.4-4.5.8-5.5 6.3-2 8.3 2.3 1.3 5.2-.1 5.2-2.7" fill="none" stroke="#974539" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="m31 22 4.5-2.8L40 22l-4.5 2.8Z" fill="#fcfaf5" stroke="#974539" stroke-width="1.1"/>
+    </g>
+    <pattern id="orn-divider-steps" width="34" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 22h4v-3h4v-4h5v-4h8v4h5v4h4v3h4" fill="none" stroke="#964535" stroke-width="1.55"/>
+      <path d="M4 22h3l4 4h12l4-4h3" fill="none" stroke="#b89978" stroke-width=".85"/>
+      <path d="m14.7 21 2.3-2.3 2.3 2.3-2.3 2.3Z" fill="#817468"/>
+    </pattern>
+    <g id="orn-tip-steps">
+      <path d="M56 22H34l-4-4h-7v-4h-6V9h-5V5H5v4H2.5v7h7v-4H7" fill="none" stroke="#964535" stroke-width="1.55"/>
+      <path d="M33 25h-5l-4-4h-6" fill="none" stroke="#b89978" stroke-width=".9"/>
     </g>
     <!-- Small eyelets and an unevenly struck rim echo the metal plaques sewn onto хушпу.
          Reference: https://collection.ethnomuseum.ru/entity/OBJECT/57313 -->
@@ -45,13 +44,15 @@
       <path d="M-4.9 16.8c-1-3.7 1.6-6.5 4.8-6.7m4.5 5.1c.2 3.1-1.9 5.1-4.4 5.4" fill="none" stroke="#f8f2e3" stroke-width="1"/>
       <path d="m-.7 13.4 1.4 1.3-1.8 2.4" fill="none" stroke="#88867b" stroke-width=".95"/>
     </g>
-    <g id="orn-divider-coins">
-      <path d="M0 5h216" fill="none" stroke="#98543d" stroke-width="1.6"/>
-      <path d="M0 8h216" fill="none" stroke="#ab9077" stroke-width="1" stroke-dasharray="2 2"/>
-      <use href="#orn-pendant" x="12"/><use href="#orn-pendant" x="28"/><use href="#orn-pendant" x="44"/>
-      <use href="#orn-pendant" x="60"/><use href="#orn-pendant" x="76"/><use href="#orn-pendant" x="92"/>
-      <use href="#orn-pendant" x="108"/><use href="#orn-pendant" x="124"/><use href="#orn-pendant" x="140"/>
-      <use href="#orn-pendant" x="156"/><use href="#orn-pendant" x="172"/><use href="#orn-pendant" x="188"/><use href="#orn-pendant" x="204"/>
+    <pattern id="orn-divider-coins" width="28" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 22h28" fill="none" stroke="#8c5841" stroke-width="1.35"/>
+      <path d="m2 23.2 2-2.4m18 2.4 2-2.4" fill="none" stroke="#a38d72" stroke-width="1"/>
+      <use href="#orn-pendant" transform="translate(14 18.5) scale(.74)"/>
+    </pattern>
+    <g id="orn-tip-coins">
+      <path d="M56 22H36c-8 0-13-2.4-17-6.6-2.8-3.1-3.4-6.9-7.5-8.3-3.9-1.3-7.9 1.3-7.5 5.2.2 2.3 2.4 3.8 4.4 3.1" fill="none" stroke="#8c5841" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="9.5" cy="14.8" r="2.5" fill="#cbc7bb" stroke="#66645e" stroke-width="1"/>
+      <path d="M19 11.6c3.2 4.9 7.5 7.5 13 7.5" fill="none" stroke="#a38d72" stroke-width=".85"/>
     </g>
 
     <!-- A smaller, four-armed rosette, with fretwork in its corners. -->

@@ -1,23 +1,10 @@
 <svg class="art-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
   <defs>
-    <!-- Paired chest rosettes (кӗскӗ): Chuvash National Museum / Russian Museum of Ethnography.
-         Independent drawings. The chapter signs combine the book's subject with counted-stitch geometry.
-         https://ethnomuseum.ru/files/PDF/Library/Chuvash_vyshivka/text.pdf -->
-    <pattern id="orn-thread" patternUnits="userSpaceOnUse" width="3" height="3">
-      <path d="M-1 1 1-1 M0 3 3 0 M2 4 4 2" fill="none" stroke="#fff4dd" stroke-width=".65"/>
-    </pattern>
     <g id="orn-ray">
       <path d="m-4-10-4-5v-6h-4v-5l-4-4v-6h5v5h5v6h3v-10h-3v-8h3v-6H3v6h3v8H3v10h3v-6h5v-5h5v6l-4 4v5H8v6l-4 5Z" fill="#a43a2c"/>
       <path d="M0-12v-35m-3 27-9-11m15 11 9-11" fill="none" stroke="#f8f2e3" stroke-width="1.25"/>
       <path d="m-3-51 3-3 3 3-3 3Z" fill="#313944"/>
       <path d="m14-21 3-3 3 3-3 3Z" fill="#b68e49"/>
-    </g>
-    <g id="orn-rosette">
-      <g fill="none" stroke="#974030"><path d="m-21-46 17-8h8l17 8 25 25 8 17v8l-8 17-25 25-17 8h-8l-17-8-25-25-8-17v-8l8-17Z" stroke-width="1" stroke-dasharray="2.8 2.8"/></g>
-      <use href="#orn-ray"/><use href="#orn-ray" transform="rotate(45)"/><use href="#orn-ray" transform="rotate(90)"/><use href="#orn-ray" transform="rotate(135)"/>
-      <use href="#orn-ray" transform="rotate(180)"/><use href="#orn-ray" transform="rotate(225)"/><use href="#orn-ray" transform="rotate(270)"/><use href="#orn-ray" transform="rotate(315)"/>
-      <path fill="#313944" d="m0-14 14 14L0 14-14 0Z"/><path fill="#f3e5c4" d="m0-10 10 10L0 10-10 0Z"/><path fill="#ae4430" d="m0-7 7 7-7 7-7-7Z"/>
-      <path fill="url(#orn-thread)" d="m0-7 7 7-7 7-7-7Z"/>
     </g>
     <g id="orn-trim">
       <path fill="none" stroke="#aa3b29" stroke-width="2.4" d="m0 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Z"/>
@@ -26,20 +13,45 @@
     <pattern id="orn-band" patternUnits="userSpaceOnUse" width="36" height="16">
       <use href="#orn-trim" transform="translate(0 8)"/>
     </pattern>
-    <g id="orn-cover">
-      <!-- Cropped arrangement of collar bands and the paired embroidered motifs. -->
-      <g fill="none" stroke="#aa3b29">
-        <path d="M141 4v77l24 24 24-24V4m-45 0v75l21 21 21-21V4" stroke-width="1.5"/>
-        <path d="M133 4v83l32 32 32-32V4" stroke-width="1" stroke-dasharray="2 3"/>
-      </g>
-      <path d="M151 4v71l14 14 14-14V4" fill="none" stroke="#aa3b29" stroke-width="5"/>
-      <path d="M151 4v71l14 14 14-14V4" fill="none" stroke="#f2d5a5" stroke-width="1.6" stroke-dasharray="2 2.5"/>
-      <use href="#orn-rosette" transform="translate(75 88)"/>
-      <use href="#orn-rosette" transform="translate(255 88)"/>
-      <g transform="translate(165 121)"><path d="m0 0 9 9-9 9-9-9Z" fill="#a43a2c"/><path d="m0 5 4 4-4 4-4-4Z" fill="#f3e5c4"/></g>
-      <path fill="url(#orn-band)" d="M17 160h296v16H17z"/>
-      <path d="M17 157h296m-296 22h296" fill="none" stroke="#a43a2c" stroke-width=".9"/>
-      <path d="M17 182h296" fill="none" stroke="#8e7765" stroke-width=".8" stroke-dasharray="2 2"/>
+    <!-- Tree of Life and three suns adapted from E. Yuriev’s 1992 arms.
+         https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Chuvashia.svg -->
+    <g id="orn-cover" fill="#87392f">
+      <polygon points="76.3,65.94 76.3,62.06 61.97,47.76 56.78,47.76 49.01,55.53 55.51,62.03 60.7,62.03 65.23,57.49 60.05,52.3 56.78,55.53 58.74,57.49 60.05,56.18 61.32,57.49 58.74,60.07 54.2,55.53 60.05,49.72 "/>
+      <polygon points="82.7,65.94 82.7,62.06 97,47.76 102.19,47.76 109.99,55.53 103.49,62.03 98.3,62.03 93.77,57.49 98.95,52.3 102.19,55.53 100.26,57.49 98.95,56.18 97.65,57.49 100.26,60.07 104.8,55.53 98.95,49.72 "/>
+      <polygon points="85.46,69.7 92.47,62.69 97.04,67.23 94.56,69.71 93.25,68.4 94.56,67.09 92.6,65.16 89.37,68.39 95.21,74.23 98.96,70.45 98.96,65.26 92.46,58.8 82.7,68.56 82.7,88 85.46,88"/>
+      <polygon points="76.3,68.56 66.54,58.8 60.04,65.26 60.04,70.45 63.79,74.23 69.63,68.39 66.4,65.16 64.44,67.09 65.75,68.4 64.44,69.71 61.96,67.23 66.53,62.69 73.54,69.7 73.54,88 76.3,88"/>
+      <polygon points="80.87,61.31 95.72,46.46 95.72,41.27 87.95,33.5 81.45,40 81.45,45.16 85.99,49.7 91.18,44.51 87.95,41.28 86.02,43.24 87.33,44.55 86.02,45.86 83.41,43.28 87.95,38.74 93.79,44.58 79.49,58.81 65.22,44.54 71.06,38.7 75.6,43.24 72.99,45.82 71.68,44.51 72.99,43.2 71.07,41.24 67.84,44.47 73.03,49.66 77.57,45.12 77.57,40 71.07,33.5 63.27,41.27 63.27,46.46 78.12,61.31 78.12,88 80.87,88"/>
+      <polygon points="98.98,5.22 98.98,0.29 103.95,5.22 108.88,0.29 108.88,5.22 113.85,5.22 108.88,10.19 113.85,15.12 108.88,15.12 108.88,20.09 103.95,15.12 98.98,20.09 98.98,15.12 94.05,15.12 98.98,10.19 94.05,5.22 "/>
+      <polygon points="74.53,5.22 74.53,0.24 79.5,5.22 84.43,0.24 84.43,5.22 89.4,5.22 84.43,10.15 89.4,15.12 84.43,15.12 84.43,20.05 79.5,15.12 74.53,20.05 74.53,15.12 69.6,15.12 74.53,10.15 69.6,5.22 "/>
+      <polygon points="50.12,5.22 50.12,0.29 55.05,5.22 60.02,0.29 60.02,5.22 64.95,5.22 60.02,10.19 64.95,15.12 60.02,15.12 60.02,20.09 55.05,15.12 50.12,20.09 50.12,15.12 45.15,15.12 50.12,10.19 45.15,5.22 "/>
+    </g>
+    <g id="orn-divider-diamonds">
+      <path d="M0 5h216m-216 19h216" fill="none" stroke="#ad6952" stroke-width=".8"/>
+      <path fill="url(#orn-band)" d="M0 0h216v16H0z" transform="translate(0 6.5)"/>
+    </g>
+    <pattern id="orn-stair-repeat" width="36" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 15h5v-4h5V7h5V3h6v4h5v4h5v4h5" fill="none" stroke="#944332" stroke-width="1.85"/>
+      <path d="m15 15 3-3 3 3-3 3Z" fill="#78736b"/>
+    </pattern>
+    <g id="orn-divider-steps">
+      <path d="M0 0h216v22H0z" transform="translate(0 3)" fill="url(#orn-stair-repeat)"/>
+      <path d="M0 22h216" fill="none" stroke="#a68569" stroke-width=".85"/>
+    </g>
+    <!-- Small eyelets and an unevenly struck rim echo the metal plaques sewn onto хушпу.
+         Reference: https://collection.ethnomuseum.ru/entity/OBJECT/57313 -->
+    <g id="orn-pendant">
+      <path d="M-1.6 9V6.2c0-1.7 3.2-1.7 3.2 0V9" fill="none" stroke="#716d66" stroke-width="1.2"/>
+      <path d="M.1 8.6c3.9-.2 6.7 2.8 6.7 6.6 0 4-2.7 7.1-6.7 7.2-3.8 0-6.9-2.9-6.9-6.7-.1-3.8 2.7-7 6.9-7.1Z" fill="#cdc9bc" stroke="#605f5a" stroke-width="1.1"/>
+      <path d="M-4.9 16.8c-1-3.7 1.6-6.5 4.8-6.7m4.5 5.1c.2 3.1-1.9 5.1-4.4 5.4" fill="none" stroke="#f8f2e3" stroke-width="1"/>
+      <path d="m-.7 13.4 1.4 1.3-1.8 2.4" fill="none" stroke="#88867b" stroke-width=".95"/>
+    </g>
+    <g id="orn-divider-coins">
+      <path d="M0 5h216" fill="none" stroke="#98543d" stroke-width="1.6"/>
+      <path d="M0 8h216" fill="none" stroke="#ab9077" stroke-width="1" stroke-dasharray="2 2"/>
+      <use href="#orn-pendant" x="12"/><use href="#orn-pendant" x="28"/><use href="#orn-pendant" x="44"/>
+      <use href="#orn-pendant" x="60"/><use href="#orn-pendant" x="76"/><use href="#orn-pendant" x="92"/>
+      <use href="#orn-pendant" x="108"/><use href="#orn-pendant" x="124"/><use href="#orn-pendant" x="140"/>
+      <use href="#orn-pendant" x="156"/><use href="#orn-pendant" x="172"/><use href="#orn-pendant" x="188"/><use href="#orn-pendant" x="204"/>
     </g>
 
     <!-- A smaller, four-armed rosette, with fretwork in its corners. -->
@@ -115,17 +127,65 @@
       <path d="m18 80 49 10 62-10m-63 13 64-10" fill="none" stroke="#a3402e" stroke-width="1.5"/>
     </g>
 
-    <!-- Mother-Patroness, a front view of the figure above the bay.
-         https://visitvolga.ru/things-to-do/sights/mother/ -->
-    <g id="orn-kvartira">
-      <path fill="#44494b" d="M73 15q1-4 5-4 6 1 6 7l-1 5 4 5 8 1 15-7 8-5 4-1-1 3-6 5-12 10-9 5-9 4-1 6 3 10 5 11q-15 4-30 0l6-14 2-13-8-5-10-5-12-10-5-5 1-2 5 2 10 7 12 5 7-1 4-4-2-4Z"/>
-      <g fill="none" stroke="#e6d9bd" stroke-width="1.25" stroke-linecap="round">
-        <path d="m74 18 3-3 4 2m-6 7 4 3 3-3m-12 8 6 6 6-7m-13 4-5-2-7-3m32 4 7-2 8-5m-30 14-4 23m9-27-1 23m3-8 3 11"/>
-      </g>
-      <path d="M61 70q17 3 32 0v3H61z" fill="#a44636"/>
-      <path d="m70 75 13 .2 1 18h-15Z" fill="#d6cbb4" stroke="#485054" stroke-width="1.2"/>
-      <path d="M63 93h27v4H63zm-8 5h43v2H55Z" fill="#53585a"/>
-      <path d="M30 101h31m35 0h26" fill="none" stroke="#a44636" stroke-width="1"/>
+    <!-- A drawing of Vladimir Nagornov's Mother Patroness in Cheboksary.
+         The front elevation follows the spread sleeves, short overgarment and cylindrical plinth.
+         References: visitvolga.ru/blog/classical-monuments-part2/ and vsuete.com/protecting-mother-monument-in-cheboksary/ -->
+    <g id="orn-kvartira" stroke-linecap="round" stroke-linejoin="round">
+      <!-- The long skirt falls from beneath a shorter, split tunic. -->
+      <path d="M197 161 Q219 156 252 164 Q264 186 269 218 L277 250 Q281 311 289 421 Q277 426 226 426 Q187 426 165 422 Q171 333 176 251 Q176 214 188 176Z" fill="#534c45" stroke="#413d37" stroke-width="2.3"/>
+      <path d="M198 171 Q203 168 209 168 Q200 261 193 420 L173 419 Q177 340 183 275Z" fill="#8d8072"/>
+      <path d="M212 167 Q228 165 245 170 Q249 268 254 419 Q234 421 210 420 Q207 331 210 251Z" fill="#a29684"/>
+      <path d="M255 177 Q264 244 271 369 L276 419 L263 419 Q264 328 252 213Z" fill="#8c7c6c"/>
+      <path d="M195 251 Q191 319 187 418 M210 253 Q206 351 207 418 M246 259 Q252 341 253 417" fill="none" stroke="#c6b7a0" stroke-width="2"/>
+      <path d="M203 246 Q198 345 198 418 M257 252 Q263 352 264 419" fill="none" stroke="#51483f" stroke-width="2.6"/>
+      <path d="M188 166 Q213 160 253 165 Q271 181 278 251 Q271 247 264 252 Q256 204 248 172 Q240 171 207 172 Q200 204 197 252 L176 255 Q177 203 188 166Z" fill="#73665b" stroke="#473f39" stroke-width="1.7"/>
+      <path d="M194 174 Q186 206 181 248 L189 246 Q192 201 201 173Z" fill="#a29582"/>
+      <path d="M253 171 Q261 209 266 245 L271 246 Q265 202 257 175Z" fill="#ae9e89"/>
+      <path d="M178 253 195 250 M265 250q7-3 12 0" fill="none" stroke="#3b3632" stroke-width="3"/>
+
+      <!-- The shoulders and hands are almost level. The fabric hangs below the arms. -->
+      <path d="M78 94 C111 96 136 101 157 97 L195 91 Q223 85 253 91 Q278 93 296 98 Q319 102 344 98 L385 93 L391 109 Q367 126 349 136 Q314 152 272 155 L267 171 Q254 175 226 173 L190 173 Q185 164 181 155 C149 151 126 146 103 131 L76 113Z" fill="#827466" stroke="#403b36" stroke-width="2.2"/>
+      <path d="M80 99 Q123 116 152 130 Q165 136 180 140 L184 155 Q144 151 116 137 L78 113Z" fill="#544a40"/>
+      <path d="M82 97 Q126 103 163 99 L180 95 Q171 114 181 137 Q148 126 128 115 Q110 107 83 103Z" fill="#958675"/>
+      <path d="M81 103 Q126 112 176 139 M94 114q33 20 57 27" fill="none" stroke="#b09b83" stroke-width="1.7"/>
+      <path d="M270 114 Q312 111 344 102 L383 96 Q358 106 338 118 Q313 134 272 143Z" fill="#ab9a84"/>
+      <path d="M271 144 Q312 132 345 113 Q364 101 382 97 Q358 115 340 130 Q312 150 272 154Z" fill="#574b40"/>
+      <path d="M307 138 Q333 125 353 111 Q369 100 380 99" fill="none" stroke="#d0bea1" stroke-width="2.6"/>
+      <path d="M90 100l4 15m10-14 3 14m36-14 6 22m20-26 5 25m114-20 1 17m7-16 2 14m29-16-2 9" fill="none" stroke="#6b6053" stroke-width="1.5"/>
+      <path d="M182 103 Q187 95 197 91 L250 92 Q259 100 265 121 L265 167 Q247 171 223 169 L192 169 Q187 153 184 136Z" fill="#877769"/>
+      <path d="M200 135 Q223 137 251 131 L248 161 Q227 167 200 164Z" fill="#a59884"/>
+      <path d="M181 115q-1 14 5 26l7 25m72-60q6 20 7 45m-78 20q32-4 69-2" fill="none" stroke="#554a41" stroke-width="2.3"/>
+
+      <!-- Open palms; fingers meet in silhouette, with a few seams to show the gesture. -->
+      <path d="M80 96 Q77 90 72 87 L66 84 Q61 81 59 83 L58 86 Q52 80 50 83 L49 86 Q44 83 42 86 L43 89 Q38 86 37 90 Q38 94 43 98 Q41 101 46 105 Q52 111 61 113 L75 115 Q82 110 80 96Z" fill="#746454" stroke="#423c36" stroke-width="2"/>
+      <path d="M43 90q4 6 9 8m-3-12q5 7 9 10m-1-11 7 8m2-6q1 7-2 12m-12 5q6 4 14 4" fill="none" stroke="#bca98e" stroke-width="1.9"/>
+      <path d="M384 95 Q386 89 393 86 L401 82 Q405 80 407 82 L406 86 Q413 82 415 83 L415 86 Q421 82 424 85 L423 88 Q430 85 431 89 Q430 94 424 98 Q423 103 414 108 L398 114 Q391 116 384 112 Q381 106 384 95Z" fill="#887562" stroke="#423c36" stroke-width="2"/>
+      <path d="M392 99q2-9 10-13m4 8 9-7m-6 12 14-10m-14 15 15-8m-27 13 9-2" fill="none" stroke="#c1ae92" stroke-width="1.9"/>
+      <path d="M78 96q3 10-1 17m309-19q-4 11 0 17" fill="none" stroke="#3f3831" stroke-width="2.8"/>
+
+      <!-- The headdress, cheek pieces, necklace and pectoral are separate sculptural masses. -->
+      <path d="M206 46 Q206 27 221 24 L233 25 Q245 31 246 49 L253 94 Q246 96 239 91 L210 92 Q203 96 197 96 Q201 76 202 57Z" fill="#5b5047" stroke="#403a35" stroke-width="1.8"/>
+      <path d="M207 58l-5 29m40-30 6 30" fill="none" stroke="#ab967c" stroke-width="2.4" stroke-dasharray="3.1 3.2"/>
+      <path d="M213 72 Q219 77 226 78 Q234 77 239 69 L242 85 Q238 99 225 102 Q211 101 207 88Z" fill="#746356" stroke="#504338" stroke-width="1.6"/>
+      <path d="M208 84 Q224 107 241 84m-31 6q14 18 29 1" fill="none" stroke="#c6b299" stroke-width="2.2"/>
+      <path d="M207 48 Q213 42 224 42 Q236 41 242 48 L241 60 Q239 70 232 77 Q227 81 223 79 Q216 76 210 68 Q207 62 207 56Z" fill="#a58d75" stroke="#493e35" stroke-width="1.5"/>
+      <path d="M210 50 Q217 47 222 48 L221 55 Q216 56 216 61 L212 64 Q208 58 210 50Z" fill="#bba78d"/>
+      <path d="M231 49 Q237 47 241 51 L238 65 Q235 72 229 76 Q232 71 231 68 L235 63 Q236 59 233 57Z" fill="#786253"/>
+      <path d="M210 53q5-3 10-1m9 0q5-2 9 0m-26 3q4 1 7-1m11 1q4 0 6-1" fill="none" stroke="#443a32" stroke-width="1.6"/>
+      <path d="M226 53q-1 6-2 10l3 1 2-1m-9 6q5-2 10 0m-8 3q4 1 6 0" fill="none" stroke="#554336" stroke-width="1.45"/>
+      <path d="M216 28v-8q8-5 19-1v9Z" fill="#7d6a57" stroke="#453c33" stroke-width="1.8"/>
+      <path d="M217 20q9-2 17 0" fill="none" stroke="#c2ac8f" stroke-width="1.6"/>
+      <path d="M204 51q1-17 11-24 10-5 21 0 8 7 10 23-22-5-42 1Z" fill="#93806b" stroke="#4b4036" stroke-width="1.8"/>
+      <path d="M209 43q12-9 31-2m-30 4q14-5 30-2" fill="none" stroke="#c8b49a" stroke-width="1.5" stroke-dasharray="2 2.8"/>
+      <path d="M207 48q17-6 36-1" fill="none" stroke="#584a3d" stroke-width="3"/>
+      <path d="M209 48q16-5 32-1" fill="none" stroke="#d2c1a8" stroke-width="2.4" stroke-dasharray="1 3.5"/>
+      <path d="M216 111q10 3 20 0l6 17q-16 4-32 1Z" fill="#715e4f"/>
+      <path d="M215 116q11 2 21-1m-22 5q12 2 24-1m-26 6q14 2 27-1" fill="none" stroke="#a89479" stroke-width="1.65" stroke-dasharray="1.9 2.4"/>
+
+      <path d="M163 421q62 3 128-1l1 25q-65 6-131 1Z" fill="#675b50" stroke="#463e37" stroke-width="2"/>
+      <path d="M166 424q54 3 120-1m-122 20q57 4 125-1" fill="none" stroke="#9e8d77" stroke-width="2"/>
+      <g fill="#4a413a"><circle cx="179" cy="434" r="3.6"/><circle cx="235" cy="435" r="5.1"/><circle cx="282" cy="432" r="2.6"/></g>
+      <path d="M154 449q71 4 146-1m-138 6q52 3 120-1" fill="none" stroke="#887d6e" stroke-width="1.8"/>
     </g>
 
     <!-- Coin rows and geometric beadwork of a pointed тухья. Reference: National Museum, Silver Treasury. -->

@@ -148,7 +148,8 @@ def chapter_divider(motif):
 
 def chapter_opening(st, title):
  sid=st['id']
- viewbox='21 7 430 451' if sid=='kvartira' else '0 0 152 108'
+ viewbox={'kvartira':'21 7 430 451','tseny':'25 6 104 96','eshelony':'11 10 130 84',
+          'gorod':'13 8 123 90','uezdy':'21 0 110 110'}.get(sid,'7 4 136 100')
  return (f'<section class="chapter" id="{sid}"><div class="chapter-intro">'
          f'<div class="chaphead"><span class="ey">{e(st["period"])} · {e(st["era"])}</span>'
          f'<button class="ctx" data-context="{sid}"><span class="plus" aria-hidden="true">+</span>Контекст эпохи</button></div>'
@@ -187,7 +188,9 @@ def render_spread(sid,block):
        +(f'<div class="passage-sources">{refs}</div>' if refs else '')+'</div>')
  if key is None:return '<div class="text-break">'+body+'</div>'
  graphic=time_figure(*comparisons[key]) if key in comparisons else fig(key)
- return f'<div class="spread"><div class="spread-figure">{graphic}</div>{body}</div>'
+ composition={'settlements':' panorama','unitsTotal':' panorama','workers':' reverse',
+              'unemployment':' reverse','evacPeople':' register'}.get(key,'')
+ return f'<div class="spread{composition}"><div class="spread-figure">{graphic}</div>{body}</div>'
 
 def fold(label,keys):
  return (f'<details class="more"><summary>{e(label)} <small>{len(keys)}</small></summary>'
@@ -229,9 +232,12 @@ for sid in order:
  chunks.append(chapter_opening(st,st['title']))
  if sid=='tseny':
   chunks.append('<p class="asof">Срез данных на 7 декабря 2026 года · <a href="https://shervonemes.github.io/long-story-short/data.csv" download>Скачать все данные в CSV ↓</a></p>')
+ # Keep related series together in print-like facing columns on wide screens.
  for block in st['spreads']:
-  chunks.append(render_spread(sid,block))
   key=block['chart']
+  if key in ('grain','prices'):chunks.append('<div class="facing-plots">')
+  chunks.append(render_spread(sid,block))
+  if key in ('potato','basket'):chunks.append('</div>')
   if key:used_charts.extend(comparisons[key][0] if key in comparisons else [key])
  for label,keys in st.get('extraGroups',[(st['extraLabel'],st['extraCharts'])]):
   if keys:chunks.append(fold(label,keys))
@@ -250,7 +256,33 @@ for label,ids in [('Переписи, статистические сборни�
   credit=' · '.join(filter(None,[str(s['year'] or ''),s['author']]))
   chunks.append(f'<li>{source_link(s["id"],s["title"])}<small>{e(credit)}</small></li>')
  chunks.append('</ol></details>')
-chunks.append('</div></section></div></main>\n<dialog id="context" aria-labelledby="modal-heading">\n <div class="folio">\n  <header class="folio-head"><div class="folio-series"><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div><button type="button" class="close-folio" id="close-context" aria-label="Закрыть контекст">×</button></header>\n  <div id="folio-body" class="folio-main"><div class="plate" id="plate"><img id="photo" alt=""></div>\n   <div class="caption-block" aria-live="polite" aria-atomic="true"><div id="kind"></div><h3 id="caption"></h3><p id="credit"></p><p id="annotation"></p><div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div></div>\n  </div>\n  <footer class="folio-foot"><button type="button" id="zoom" aria-pressed="false">Увеличить</button><div class="folio-nav"><button type="button" id="prev" aria-label="Предыдущий материал"><span aria-hidden="true">←</span> Назад</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий материал">Дальше <span aria-hidden="true">→</span></button></div></footer>\n </div>\n</dialog>\n')
+chunks.append("""</div></section></div></main>
+<dialog id="context" aria-labelledby="modal-heading" aria-describedby="context-chapter">
+ <div class="folio">
+  <header class="folio-head">
+   <div><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div>
+   <button id="close-context" type="button" aria-label="Закрыть контекст">×</button>
+  </header>
+  <div class="folio-work">
+   <aside id="album-index" aria-label="Материалы главы"><h3>Материалы главы</h3><ol id="album-list"></ol></aside>
+   <article id="folio-body" aria-labelledby="caption">
+    <div class="record-head"><div class="record-meta"><span id="kind"></span><span id="item-date"></span></div>
+     <h3 id="caption" tabindex="-1"></h3><svg class="document-sign" aria-hidden="true"><use></use></svg></div>
+    <div id="visual"><div class="plate" id="plate"><img id="photo" alt=""></div>
+     <button id="zoom" type="button" aria-pressed="false">Увеличить</button>
+     <p id="image-failure" hidden>Иллюстрация доступна по ссылке на оригинал.</p></div>
+    <div class="record-notes"><p id="annotation"></p><p id="credit"></p>
+     <div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div>
+    </div>
+   </article>
+  </div>
+  <footer class="folio-foot">
+   <button id="index-toggle" type="button" aria-expanded="false" aria-controls="album-index">Все материалы</button>
+   <span id="counter" aria-live="polite"></span>
+   <div class="folio-nav"><button id="prev" type="button" aria-label="Предыдущий материал">←</button><button id="next" type="button" aria-label="Следующий материал">→</button></div>
+  </footer>
+ </div>
+</dialog>""")
 # Select period evidence. Modern photographs illustrating locations are explicitly dated.
 for keys in albums.values():
  for key in keys:

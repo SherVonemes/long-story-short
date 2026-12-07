@@ -1,28 +1,64 @@
 const dialog = document.querySelector('#context');
 const el = id => document.getElementById(id);
+const smallFolio = window.matchMedia('(max-width: 760px)');
 let album = [];
 let position = 0;
 let trigger;
 
-function resetZoom() {
-  el('plate').classList.remove('enlarged');
-  el('zoom').setAttribute('aria-pressed', 'false');
-  el('zoom').textContent = 'Увеличить';
+function setIndex(open) {
+  const visible = open && smallFolio.matches;
+  dialog.classList.toggle('index-open', visible);
+  el('index-toggle').setAttribute('aria-expanded', String(visible));
+  el('index-toggle').textContent = visible ? 'К материалу' : 'Все материалы';
+}
+
+function renderIndex() {
+  const list = el('album-list');
+  list.replaceChildren();
+  for (const [index, key] of album.entries()) {
+    const item = items[key];
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    const title = document.createElement('span');
+    const date = document.createElement('small');
+    button.type = 'button';
+    title.textContent = item.title;
+    date.textContent = [item.kind, item.date].filter(Boolean).join(' · ');
+    button.append(title, date);
+    button.addEventListener('click', () => {
+      position = index;
+      setIndex(false);
+      showItem();
+      el('caption').focus({ preventScroll: true });
+    });
+    row.append(button);
+    list.append(row);
+  }
+  el('album-index').scrollTop = 0;
+}
+
+function setZoom(expanded) {
+  el('plate').classList.toggle('enlarged', expanded);
+  el('plate').tabIndex = expanded ? 0 : -1;
+  el('zoom').setAttribute('aria-pressed', String(expanded));
+  el('zoom').textContent = expanded ? 'Уменьшить' : 'Увеличить';
   el('plate').scrollTo(0, 0);
 }
 
 function showItem() {
   const item = items[album[position]];
-  resetZoom();
-  dialog.classList.toggle('document-only', !item.local);
-  el('plate').hidden = !item.local;
-  el('zoom').hidden = !item.local;
-  if (item.local) el('photo').src = item.local;
-  else el('photo').removeAttribute('src');
+  setZoom(false);
+  const hasImage = Boolean(item.local);
+  dialog.classList.toggle('document-only', !hasImage);
+  el('visual').hidden = el('plate').hidden = el('zoom').hidden = !hasImage;
+  el('image-failure').hidden = true;
   el('photo').alt = item.title;
-  el('kind').textContent = item.kind + '  /  ' + item.date;
+  if (hasImage) el('photo').src = item.local;
+  else el('photo').removeAttribute('src');
+  el('kind').textContent = item.kind;
+  el('item-date').textContent = item.date || '';
   el('caption').textContent = item.title;
-  el('credit').textContent = item.author;
+  el('credit').textContent = item.author || '';
   el('annotation').textContent = item.description || '';
   el('annotation').hidden = !item.description;
   el('original').href = item.source;
@@ -31,41 +67,62 @@ function showItem() {
   if (item.licenseUrl) el('rights').href = item.licenseUrl;
   el('counter').textContent = (position + 1) + ' / ' + album.length;
   el('prev').disabled = el('next').disabled = album.length < 2;
+  el('album-list').querySelector('[aria-current]')?.removeAttribute('aria-current');
+  el('album-list').children[position].firstElementChild.setAttribute('aria-current', 'true');
   el('folio-body').scrollTop = 0;
 }
 
 function advance(by) {
   position = (position + by + album.length) % album.length;
+  setIndex(false);
   showItem();
 }
-
 document.querySelectorAll('[data-context]').forEach(button => {
   button.addEventListener('click', () => {
     trigger = button;
+    const chapter = button.closest('.chapter');
     album = albums[button.dataset.context];
     position = button.dataset.exhibit ? album.indexOf(button.dataset.exhibit) : 0;
-    el('context-chapter').textContent = button.closest('section').querySelector('h2').textContent;
+    el('context-chapter').textContent = chapter.querySelector('h2').textContent;
+    const sign = dialog.querySelector('.document-sign');
+    sign.setAttribute('viewBox', chapter.querySelector('.chapter-sign').getAttribute('viewBox'));
+    sign.firstElementChild.setAttribute('href', '#orn-' + chapter.id);
+    renderIndex();
+    setIndex(false);
     showItem();
     dialog.showModal();
     el('close-context').focus({preventScroll: true});
   });
 });
-function toggleZoom() {
-  const expanded = el('plate').classList.toggle('enlarged');
-  el('zoom').setAttribute('aria-pressed', String(expanded));
-  el('zoom').textContent = expanded ? 'Уменьшить' : 'Увеличить';
-}
-el('zoom').addEventListener('click', toggleZoom);
+
+el('zoom').addEventListener('click', () => setZoom(!el('plate').classList.contains('enlarged')));
+el('photo').addEventListener('error', () => {
+  if (!el('photo').hasAttribute('src') || el('photo').naturalWidth) return;
+  el('plate').hidden = el('zoom').hidden = true;
+  el('image-failure').hidden = false;
+});
+el('index-toggle').addEventListener('click', () => {
+  const open = !dialog.classList.contains('index-open');
+  setIndex(open);
+  if (open) el('album-list').querySelector('[aria-current]').focus();
+  else el('caption').focus({preventScroll:true});
+});
+smallFolio.addEventListener('change', () => {
+  if (!dialog.open) return;
+  setIndex(false);
+  if (dialog.contains(document.activeElement) && !document.activeElement.getClientRects().length)
+    el('caption').focus({preventScroll:true});
+});
 el('prev').addEventListener('click', () => advance(-1));
 el('next').addEventListener('click', () => advance(1));
 el('close-context').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => trigger?.focus({preventScroll:true}));
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener('keydown', event => {
-  if (el('zoom').getAttribute('aria-pressed') === 'true') return;
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    advance(event.key === 'ArrowLeft' ? -1 : 1);
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener('keydown', e => {
+  if (el('zoom').getAttribute('aria-pressed') === 'true' || dialog.classList.contains('index-open')) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    advance(e.key === 'ArrowLeft' ? -1 : 1);
   }
 });
 

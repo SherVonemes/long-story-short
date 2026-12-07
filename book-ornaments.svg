@@ -1,0 +1,144 @@
+<svg class="art-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- Paired chest rosettes (кӗскӗ): Chuvash National Museum / Russian Museum of Ethnography.
+         Independent drawings. The chapter signs combine the book's subject with counted-stitch geometry.
+         https://ethnomuseum.ru/files/PDF/Library/Chuvash_vyshivka/text.pdf -->
+    <pattern id="orn-thread" patternUnits="userSpaceOnUse" width="3" height="3">
+      <path d="M-1 1 1-1 M0 3 3 0 M2 4 4 2" fill="none" stroke="#fff4dd" stroke-width=".65"/>
+    </pattern>
+    <g id="orn-ray">
+      <path d="m-4-10-4-5v-6h-4v-5l-4-4v-6h5v5h5v6h3v-10h-3v-8h3v-6H3v6h3v8H3v10h3v-6h5v-5h5v6l-4 4v5H8v6l-4 5Z" fill="#a43a2c"/>
+      <path d="M0-12v-35m-3 27-9-11m15 11 9-11" fill="none" stroke="#f8f2e3" stroke-width="1.25"/>
+      <path d="m-3-51 3-3 3 3-3 3Z" fill="#313944"/>
+      <path d="m14-21 3-3 3 3-3 3Z" fill="#b68e49"/>
+    </g>
+    <g id="orn-rosette">
+      <g fill="none" stroke="#974030"><path d="m-21-46 17-8h8l17 8 25 25 8 17v8l-8 17-25 25-17 8h-8l-17-8-25-25-8-17v-8l8-17Z" stroke-width="1" stroke-dasharray="2.8 2.8"/></g>
+      <use href="#orn-ray"/><use href="#orn-ray" transform="rotate(45)"/><use href="#orn-ray" transform="rotate(90)"/><use href="#orn-ray" transform="rotate(135)"/>
+      <use href="#orn-ray" transform="rotate(180)"/><use href="#orn-ray" transform="rotate(225)"/><use href="#orn-ray" transform="rotate(270)"/><use href="#orn-ray" transform="rotate(315)"/>
+      <path fill="#313944" d="m0-14 14 14L0 14-14 0Z"/><path fill="#f3e5c4" d="m0-10 10 10L0 10-10 0Z"/><path fill="#ae4430" d="m0-7 7 7-7 7-7-7Z"/>
+      <path fill="url(#orn-thread)" d="m0-7 7 7-7 7-7-7Z"/>
+    </g>
+    <g id="orn-trim">
+      <path fill="none" stroke="#aa3b29" stroke-width="2.4" d="m0 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Zm12 0 6 6 6-6-6-6Z"/>
+      <path fill="#383940" d="m4 0 2-2 2 2-2 2Zm12 0 2-2 2 2-2 2Zm12 0 2-2 2 2-2 2Z"/>
+    </g>
+    <pattern id="orn-band" patternUnits="userSpaceOnUse" width="36" height="16">
+      <use href="#orn-trim" transform="translate(0 8)"/>
+    </pattern>
+    <g id="orn-cover">
+      <!-- Cropped arrangement of collar bands and the paired embroidered motifs. -->
+      <g fill="none" stroke="#aa3b29">
+        <path d="M141 4v77l24 24 24-24V4m-45 0v75l21 21 21-21V4" stroke-width="1.5"/>
+        <path d="M133 4v83l32 32 32-32V4" stroke-width="1" stroke-dasharray="2 3"/>
+      </g>
+      <path d="M151 4v71l14 14 14-14V4" fill="none" stroke="#aa3b29" stroke-width="5"/>
+      <path d="M151 4v71l14 14 14-14V4" fill="none" stroke="#f2d5a5" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+      <use href="#orn-rosette" transform="translate(75 88)"/>
+      <use href="#orn-rosette" transform="translate(255 88)"/>
+      <g transform="translate(165 121)"><path d="m0 0 9 9-9 9-9-9Z" fill="#a43a2c"/><path d="m0 5 4 4-4 4-4-4Z" fill="#f3e5c4"/></g>
+      <path fill="url(#orn-band)" d="M17 160h296v16H17z"/>
+      <path d="M17 157h296m-296 22h296" fill="none" stroke="#a43a2c" stroke-width=".9"/>
+      <path d="M17 182h296" fill="none" stroke="#8e7765" stroke-width=".8" stroke-dasharray="2 2"/>
+    </g>
+
+    <!-- A smaller, four-armed rosette, with fretwork in its corners. -->
+    <g id="orn-corner">
+      <path d="M-37-8v-11h7v-8h9v-6h10m-21 15v-4h6v-8" fill="none" stroke="#323b40" stroke-width="1.5"/>
+      <path d="m-29-7 6-6 6 6-6 6Zm14-15 5-5 5 5-5 5Z" fill="#ad4834"/>
+    </g>
+    <g id="orn-uezdy" transform="translate(76 55)">
+      <g transform="scale(.9)"><use href="#orn-ray"/><use href="#orn-ray" transform="rotate(90)"/><use href="#orn-ray" transform="rotate(180)"/><use href="#orn-ray" transform="rotate(270)"/></g>
+      <use href="#orn-corner"/><use href="#orn-corner" transform="rotate(90)"/><use href="#orn-corner" transform="rotate(180)"/><use href="#orn-corner" transform="rotate(270)"/>
+      <path d="m0-13 13 13L0 13-13 0Z" fill="#323b40"/><path d="m0-7 7 7-7 7-7-7Z" fill="#bc9452"/>
+    </g>
+
+    <!-- Two ears above the broken lines of a cultivated field. -->
+    <g id="orn-ear">
+      <path d="M0 0v-48m0 34-9-15m9 6L8-39" fill="none" stroke="#93402c" stroke-width="1.6"/>
+      <path d="m0-11-8-7-3-10 8 7Zm0-12-8-7-3-10 8 7Zm0 6 8-8 3-10-8 8Zm0-12 8-8 2-9-7 7Zm0-10-3-9 3-10 3 10Z" fill="#ab4330"/>
+    </g>
+    <g id="orn-zemlya">
+      <use href="#orn-ear" transform="translate(63 75) rotate(-17)"/><use href="#orn-ear" transform="translate(69 74) rotate(17) scale(1.05)"/>
+      <path d="m20 81 31-10 26 8 34-11 20 6m-104 13 25-8 25 8 34-11 15 4m-85 11 12-4 24 8 16-5" fill="none" stroke="#343d40" stroke-width="2.1"/>
+      <path d="m97 88 16-5 7 2" fill="none" stroke="#a84630" stroke-width="2.1"/>
+    </g>
+
+    <!-- Steam locomotive with driving rods; not a portrait of a particular engine. -->
+    <g id="orn-wheel">
+      <circle r="8" fill="#f8f2e3" stroke="#303b43" stroke-width="2.3"/><path d="M0-6V6m-6-6H6m-10-4 8 8m-8 0 8-8" fill="none" stroke="#747879" stroke-width="1"/>
+    </g>
+    <g id="orn-eshelony">
+      <path d="M28 42h17v18h9V46h46v-5h-3v-7h14v7h-3v19h7v7l9 5H23v-6h5Z" fill="#35414a"/>
+      <path d="M25 40h23v4H25zm34 5v-5h5v5m8 0v-7h6v7" fill="#a34330"/>
+      <path d="M31 46h9v10h-9z" fill="#f8f2e3"/><path d="M56 50h41m-42 9h43m-72 7h85" fill="none" stroke="#e9dcc3" stroke-width="2"/>
+      <use href="#orn-wheel" transform="translate(39 71)"/><use href="#orn-wheel" transform="translate(61 71)"/><use href="#orn-wheel" transform="translate(82 71)"/>
+      <use href="#orn-wheel" transform="translate(106 73) scale(.66)"/><path d="m38 73 24-4 20 3" fill="none" stroke="#a34330" stroke-width="2.7"/>
+      <path d="M16 82h120m-114 5h9m8 0h9m8 0h9m8 0h9m8 0h9m8 0h9m8 0h7" fill="none" stroke="#55595a" stroke-width="1.8"/>
+      <path d="M102 29c-1-9-11-5-15-9s-8-6-13-5m25 14c-4-4-8-2-12-5" fill="none" stroke="#9e8c74" stroke-width="1.3"/>
+    </g>
+
+    <!-- Thread passes between the warp and the central eye of the shuttle. -->
+    <g id="orn-tsekh">
+      <path d="M37 18v52m8-53v60m8-59v64m8-67v71m8-70v70m8-66v69m8-71v66m8-65v57m8-58v51m8-48v42" fill="none" stroke="#858780" stroke-width="1.5"/>
+      <g transform="rotate(-16 76 58)">
+        <path d="M14 58q15-9 32-11h59q16 2 31 11-15 10-31 12H46Q29 68 14 58Z" fill="#a3402e"/>
+        <path d="M36 58q10-6 23-6h33q12 0 22 6-10 7-22 7H59q-13 0-23-7Z" fill="#f8f2e3"/>
+        <path d="M56 58h40" stroke="#343d40" stroke-width="2"/>
+        <path d="m63 54-3 8m8-8-3 8m8-8-3 8m8-8-3 8m8-8-3 8m8-8-3 8" stroke="#343d40" stroke-width="2"/>
+        <path d="M28 61q8 3 17 4m57-15q9 0 18 4" fill="none" stroke="#cb8a62" stroke-width="1.2"/>
+      </g>
+      <path d="M17 76c10 9 20-2 29 6s16 12 28 8" fill="none" stroke="#a3402e" stroke-width="1.5"/>
+    </g>
+
+    <!-- Pylons, turbine hall and piers from the Cheboksary HPP. -->
+    <g id="orn-volga">
+      <g fill="none" stroke="#45494a" stroke-width="1.5">
+        <path d="m39 60 8-43 8 43m-13-19h10l-11 13m3-23h6l-8 10m0-13 10-4m-11 10 12-4m-9-11 6-2m26 42 5-30 6 30m-10-13 9-2m-8-5 7-2"/>
+        <path d="M13 25q17 8 32-3 19 17 36 10 19 13 43 7" stroke-width=".8"/>
+      </g>
+      <path d="m16 54 107-8v6L16 64Z" fill="#a44030"/>
+      <path d="m19 66 102-11v8l-101 13Z" fill="#303c43"/>
+      <path d="m25 74-1 9m15-11-1 10m15-12-1 9m14-11-1 9m14-11v8m13-10v7m12-9v7m11-8v6" stroke="#36434a" stroke-width="3.1"/>
+      <path d="M18 88q9 3 18-1t18-1 18 0 18-1 18-1 17-1m-83 9q8 2 16-1t16 0 16-1m10-1q8-2 16-1" fill="none" stroke="#738585" stroke-width="1.5"/>
+    </g>
+
+    <!-- Cheboksary opera: fluted, projecting stage tower and stepped glazed foyer.
+         Architectural reference: https://chuvenc.ru/show_Publication/797 -->
+    <g id="orn-gorod">
+      <path d="m25 38 11-2V23l10-2v-3l29-5 8 3v23l13 3v9l29 5v22l-58 9-46-9V59l4-1Z" fill="#e1daca" stroke="#35414a" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m48 23 25-5v42l-25 4Zm28-6 5 1v25l-5-1ZM25 42l10-2v17l-10 3Z" fill="#f9f4e7"/>
+      <path d="m35 37 10-2v28l-9-2Zm8-15 6-1v40l-6 2Zm33-4 6 1v22l-6-1Z" fill="#687076"/>
+      <path d="m52 26 3-.6v29l-3 .5Zm8 0 1.5-.3v26l-1.5.3Zm8-8 1.5-.3v39l-1.5.3Z" fill="#a49e8c"/>
+      <path d="m77 40 14 4v7l-14-2Zm-1 10 47 8v3l-47-6-9 2v-4Zm-6 11 53 5v6l-55 7-44-7v-4l44 5 20-2-19-3Z" fill="#35414a"/>
+      <path d="m35 68 2 .3v4l-2-.3Zm9 1 2 .3v4l-2-.3Zm51-4 2 .3v6l-2 .2Zm10 1 2 .2v4l-2 .3Zm9 .8 2 .2v3l-2 .3Z" fill="#d9d2c0"/>
+      <path d="m18 80 49 10 62-10m-63 13 64-10" fill="none" stroke="#a3402e" stroke-width="1.5"/>
+    </g>
+
+    <!-- Mother-Patroness, a front view of the figure above the bay.
+         https://visitvolga.ru/things-to-do/sights/mother/ -->
+    <g id="orn-kvartira">
+      <path fill="#44494b" d="M73 15q1-4 5-4 6 1 6 7l-1 5 4 5 8 1 15-7 8-5 4-1-1 3-6 5-12 10-9 5-9 4-1 6 3 10 5 11q-15 4-30 0l6-14 2-13-8-5-10-5-12-10-5-5 1-2 5 2 10 7 12 5 7-1 4-4-2-4Z"/>
+      <g fill="none" stroke="#e6d9bd" stroke-width="1.25" stroke-linecap="round">
+        <path d="m74 18 3-3 4 2m-6 7 4 3 3-3m-12 8 6 6 6-7m-13 4-5-2-7-3m32 4 7-2 8-5m-30 14-4 23m9-27-1 23m3-8 3 11"/>
+      </g>
+      <path d="M61 70q17 3 32 0v3H61z" fill="#a44636"/>
+      <path d="m70 75 13 .2 1 18h-15Z" fill="#d6cbb4" stroke="#485054" stroke-width="1.2"/>
+      <path d="M63 93h27v4H63zm-8 5h43v2H55Z" fill="#53585a"/>
+      <path d="M30 101h31m35 0h26" fill="none" stroke="#a44636" stroke-width="1"/>
+    </g>
+
+    <!-- Coin rows and geometric beadwork of a pointed тухья. Reference: National Museum, Silver Treasury. -->
+    <g id="orn-coin"><circle r="4.3" fill="#d8d6ca" stroke="#444c51" stroke-width="1.15"/><path d="M-2.4.8q-.9-3 2-3.1m.1 3.8 1.2-1.6" fill="none" stroke="#82898a" stroke-width=".9"/></g>
+    <g id="orn-tseny">
+      <path d="M38 66q1-28 22-38l9-3 4-10 4-5 4 5 4 10 10 4q18 9 20 37-35 12-77 0Z" fill="#ac4531" stroke="#48474a" stroke-width="1.6"/>
+      <path d="M47 48q29-16 60 0M51 40q27-14 53 0M59 32q17-7 34 0m-21-9 5-9 5 9" fill="none" stroke="#edd8ad" stroke-width="2" stroke-dasharray="2 2.4"/>
+      <path d="M40 57q38-16 72 0l2 9q-37 12-76 0Z" fill="#677275"/>
+      <path d="M41 54q35-15 70 0" fill="none" stroke="#ddb76e" stroke-width="2.5"/>
+      <g><use href="#orn-coin" x="44" y="58"/><use href="#orn-coin" x="52" y="55"/><use href="#orn-coin" x="60" y="53"/><use href="#orn-coin" x="68" y="52"/><use href="#orn-coin" x="76" y="52"/><use href="#orn-coin" x="84" y="52"/><use href="#orn-coin" x="92" y="53"/><use href="#orn-coin" x="100" y="55"/><use href="#orn-coin" x="108" y="58"/></g>
+      <g><use href="#orn-coin" x="42" y="66"/><use href="#orn-coin" x="51" y="65"/><use href="#orn-coin" x="60" y="63"/><use href="#orn-coin" x="69" y="62"/><use href="#orn-coin" x="78" y="62"/><use href="#orn-coin" x="87" y="62"/><use href="#orn-coin" x="96" y="63"/><use href="#orn-coin" x="105" y="65"/><use href="#orn-coin" x="113" y="67"/></g>
+      <path d="m40 69-2 14m6-12-1 18m4-18 1 11m60-11 1 12m3-13 4 18m-1-18 5 12" fill="none" stroke="#a54031" stroke-width="2.3" stroke-dasharray="3 1"/>
+      <use href="#orn-coin" x="38" y="85"/><use href="#orn-coin" x="43" y="91"/><use href="#orn-coin" x="115" y="91"/><use href="#orn-coin" x="120" y="84"/>
+    </g>
+  </defs>
+</svg>

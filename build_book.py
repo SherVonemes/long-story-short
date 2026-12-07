@@ -200,7 +200,7 @@ def cover_weave():
   rate=shares[year];lozenges=[]
   for i in range(100):
    x=4+(i%20)*8;y=4+(i//20)*8
-   fill='var(--red)' if i<round(rate) else '#d3cbbb'
+   fill='var(--thread-lit)' if i<round(rate) else 'var(--thread-idle)'
    lozenges.append(f'<path fill="{fill}" d="M{x} {y-3.1}l3.1 3.1-3.1 3.1-3.1-3.1Z"/>')
   blocks.append(f'<div class="sample"><div><span>{year}</span><b>{n(rate)}%</b></div><svg viewBox="0 0 160 40" aria-hidden="true">{"".join(lozenges)}</svg></div>')
  return ('<a class="frontispiece" href="#gorod"><span class="front-title">Доля городского населения <span aria-hidden="true">↗</span></span>'
@@ -216,8 +216,8 @@ css=(R/'book-fonts.css').read_text()+css+(R/'book-details.css').read_text()
 sprite=(R/'book-ornaments.svg').read_text()
 cover=ornament('cover','cover-sign','39 -6 81 101')
 chunks=['<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чувашия экономическая · Long story short</title><meta name="description" content="Экономическая история Чувашии с 1870 по 2026 год в графиках, переписях и архивных документах."><style>'+css+'</style><body>'+sprite,
- '<header><div class="wrap mast"><span class="brand">Long story short.</span><a href="#references">Источники ↓</a></div></header>',
- '<main><div class="book-cover wrap"><div class="cover-text"><p class="ey">Статистическая книга · 1870–2026</p><h1>Чувашия<br><em>экономическая</em></h1><p class="cover-lead">От уездной переписи до сегодняшних цен. Восемь глав о том, где жили люди, что выращивали и производили и как менялась работа в республике.</p></div><div class="cover-plate">'+cover+cover_weave()+'</div></div>',
+ '<header class="masthead"><div class="wrap mast"><a class="brand" href="#top">'+cover+'<span>Long story short.</span></a><a href="#references">Источники ↓</a></div></header>',
+ '<main id="top"><div class="jacket"><div class="book-cover wrap"><div class="cover-text"><p class="ey">Статистическая книга · 1870–2026</p><h1>Чувашия<br><em>экономическая</em></h1><p class="cover-lead">От уездной переписи до сегодняшних цен. Восемь глав о том, где жили люди, что выращивали и производили и как менялась работа в республике.</p></div>'+cover_weave()+'</div></div>',
  '<div class="strip"><nav class="wrap" aria-label="Главы">']
 for sid,label in zip(order,short):chunks.append(f'<a href="#{sid}">{label}</a>')
 chunks.append('</nav></div><div class="wrap">')
@@ -238,19 +238,19 @@ for sid in order:
   used_charts.extend(keys)
  chunks.append('</section>')
 assert sorted(used_charts)==sorted(metrics),set(metrics).symmetric_difference(used_charts)
-chunks.append('<section class="source-list" id="references"><h2>Источники</h2>')
+chunks.append('<section class="source-list" id="references"><h2>Источники</h2><div class="shelves">')
 recent=set(stories['tseny']['sources'])-{'riverPort'}
 historical=set(['rit','kazan','simb','sov','pop','pop21','housing','mono','hops','border','museum','water','sevenYear','warLabour','warFinance','farmWomen','imperialLand','countyTrade'])
 for label,ids in [('Переписи, статистические сборники и исследования',historical),
                   ('Архивы, местная пресса и история предприятий',set(sources)-historical-recent),
                   ('Современная экономика и цены',recent)]:
  records=sorted((sources[k] for k in ids),key=lambda s:s['year'] or 9999)
- chunks.append(f'<details class="source-shelf"><summary>{e(label)} · {len(records)}</summary><ol>')
+ chunks.append(f'<details class="source-shelf"><summary><span>{e(label)}</span><small>{len(records)}</small></summary><ol>')
  for s in records:
   credit=' · '.join(filter(None,[str(s['year'] or ''),s['author']]))
   chunks.append(f'<li>{source_link(s["id"],s["title"])}<small>{e(credit)}</small></li>')
  chunks.append('</ol></details>')
-chunks.append('</section></div></main>\n<dialog id="context" aria-labelledby="modal-heading">\n <div class="folio">\n  <header class="folio-head"><div class="folio-series"><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div><button type="button" class="close-folio" id="close-context" aria-label="Закрыть контекст">×</button></header>\n  <div id="folio-body" class="folio-main"><div class="plate" id="plate"><img id="photo" alt=""></div>\n   <div class="caption-block" aria-live="polite" aria-atomic="true"><div id="kind"></div><h3 id="caption"></h3><p id="credit"></p><p id="annotation"></p><div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div></div>\n  </div>\n  <footer class="folio-foot"><button type="button" id="zoom" aria-pressed="false">Увеличить</button><div class="folio-nav"><button type="button" id="prev" aria-label="Предыдущий материал"><span aria-hidden="true">←</span> Назад</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий материал">Дальше <span aria-hidden="true">→</span></button></div></footer>\n </div>\n</dialog>\n')
+chunks.append('</div></section></div></main>\n<dialog id="context" aria-labelledby="modal-heading">\n <div class="folio">\n  <header class="folio-head"><div class="folio-series"><b id="modal-heading">Контекст эпохи</b><span id="context-chapter"></span></div><button type="button" class="close-folio" id="close-context" aria-label="Закрыть контекст">×</button></header>\n  <div id="folio-body" class="folio-main"><div class="plate" id="plate"><img id="photo" alt=""></div>\n   <div class="caption-block" aria-live="polite" aria-atomic="true"><div id="kind"></div><h3 id="caption"></h3><p id="credit"></p><p id="annotation"></p><div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div></div>\n  </div>\n  <footer class="folio-foot"><button type="button" id="zoom" aria-pressed="false">Увеличить</button><div class="folio-nav"><button type="button" id="prev" aria-label="Предыдущий материал"><span aria-hidden="true">←</span> Назад</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий материал">Дальше <span aria-hidden="true">→</span></button></div></footer>\n </div>\n</dialog>\n')
 # Select period evidence. Modern photographs illustrating locations are explicitly dated.
 for keys in albums.values():
  for key in keys:

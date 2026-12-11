@@ -80,7 +80,7 @@ function advance(by) {
 document.querySelectorAll('[data-context]').forEach(button => {
   button.addEventListener('click', () => {
     trigger = button;
-    const chapter = button.closest('.chapter');
+    const chapter = el(button.dataset.context);
     album = albums[button.dataset.context];
     position = button.dataset.exhibit ? album.indexOf(button.dataset.exhibit) : 0;
     el('context-chapter').textContent = chapter.querySelector('h2').textContent;
@@ -141,7 +141,13 @@ function attachChart(figure) {
     svg.append(marker);
     return marker;
   });
-  const choose = index => {
+  const companion = figure.closest('.pair-mortgages,.pair-prices,.pair-grain,.pair-grp,.pair-stock');
+  const choose = (index, sync = true) => {
+    if (sync && companion) {
+      for (const other of companion.querySelectorAll('.time-chart')) {
+        if (other !== figure) other.dispatchEvent(new CustomEvent('compare', {detail:data.dates[index]}));
+      }
+    }
     const x = data.x[index];
     range.value = index;
     date.textContent = data.dates[index];
@@ -166,7 +172,11 @@ function attachChart(figure) {
   range.addEventListener('input', () => choose(Number(range.value)));
   svg.addEventListener('click', chooseAt);
   svg.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') chooseAt(event); });
-  choose(data.dates.length - 1);
+  figure.addEventListener('compare', e => {
+    const index = data.dates.indexOf(e.detail);
+    if (index >= 0) choose(index, false);
+  });
+  choose(data.dates.length - 1, false);
   figure.querySelector('.period-control').hidden = false;
 }
 
@@ -207,3 +217,81 @@ function scheduleChapter() {
 window.addEventListener('scroll', scheduleChapter, { passive: true });
 window.addEventListener('resize', scheduleChapter);
 updateChapter();
+
+// Build the index from the actual tables. Each series has its own bookmark,
+// including those behind disclosures and those sharing a plot.
+const directory = el('directory');
+const query = el('find-series');
+const normalize = text => text.toLowerCase().replaceAll('ё', 'е');
+const catalogue = [...document.querySelectorAll('[data-series]')].map(series => {
+  const figure = series.closest('figure');
+  const chapter = series.closest('.chapter');
+  const key = series.dataset.series;
+  const rows = series.querySelectorAll('tbody tr');
+  const year = row => row.cells[0].textContent.match(/\d{4}/)?.[0] || '';
+  const dates = [...new Set([year(rows[0]), year(rows[rows.length-1])])].join('–');
+  const title = series.querySelector('h4').textContent;
+  const label = chapterLinks[chapters.indexOf(chapter)].textContent;
+  const text = [label, title, figure.querySelector('h3').textContent,
+    series.querySelector('p').textContent,
+    ...[...rows].map(r => r.cells[0].textContent)].join(' ');
+  return {key, title, dates, label, figure, search:normalize(text)};
+});
+
+function filterCatalogue() {
+  const words = normalize(query.value).trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/[аяыеиу]$/, '') : w);
+  const hits = catalogue.filter(row => words.every(w => row.search.includes(w)));
+  el('matches').textContent = 'Найдено ' + hits.length + ' из ' + catalogue.length;
+  const list = el('results-list');
+  const links = hits.map(row => {
+    const link = document.createElement('a');
+    link.href = '#chart-' + row.key;
+    const name = document.createElement('strong');
+    const info = document.createElement('span');
+    name.textContent = row.title;
+    info.textContent = [row.label, row.dates].filter(Boolean).join(' · ');
+    link.append(name, info);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      directory.close();
+      if (location.hash === link.hash) revealChart();
+      else location.hash = link.hash;
+    });
+    return link;
+  });
+  list.replaceChildren(...links);
+  if (!hits.length) list.textContent = 'Попробуйте другое слово или год.';
+  list.scrollTop = 0;
+}
+function revealChart() {
+  if (!location.hash.startsWith('#chart-')) return;
+  const target = catalogue.find(row => '#chart-' + row.key === location.hash);
+  if (!target) return;
+  const {figure} = target;
+  const fold = figure.closest('details.more');
+  if (fold) fold.open = true;
+  figure.tabIndex = -1;
+  figure.focus({preventScroll:true});
+  figure.scrollIntoView({block:'start', behavior:'instant'});
+  scheduleChapter();
+}
+document.querySelectorAll('.open-directory').forEach(button => {
+  button.addEventListener('click', () => {
+    filterCatalogue();
+    directory.showModal();
+    query.focus();
+    query.select();
+  });
+});
+el('directory-close').addEventListener('click', () => directory.close());
+directory.addEventListener('click', event => { if (event.target === directory) directory.close(); });
+query.addEventListener('input', filterCatalogue);
+query.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    el('results-list').querySelector('a')?.click();
+  }
+});
+window.addEventListener('hashchange', revealChart);
+document.fonts.ready.then(revealChart);

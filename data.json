@@ -43,6 +43,18 @@
         "value": 161647,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 105633,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 185865,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -90,6 +102,18 @@
         "value": 3166,
         "source": "simb",
         "label": "Курмыш"
+      },
+      {
+        "period": "1897",
+        "value": 5284,
+        "source": "kazan",
+        "label": "Козьмодемьянск"
+      },
+      {
+        "period": "1897",
+        "value": 4754,
+        "source": "kazan",
+        "label": "Тетюши"
       }
     ]
   },
@@ -137,6 +161,18 @@
         "value": 76211,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 52327,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 90764,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -184,6 +220,18 @@
         "value": 85436,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 53306,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 95101,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -986,8 +1034,8 @@
     "title": "Урожайность зерновых · отдельные годы",
     "group": "Сельское хозяйство",
     "unit": "ц/га",
-    "territory": "Территория в ретроспективе сборника 1990 года",
-    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75.",
+    "territory": "Чувашия",
+    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75. С 1990 года — данные «Моего города» по хозяйствам всех категорий.",
     "kind": "time",
     "points": [
       {
@@ -1004,6 +1052,46 @@
         "period": "1989",
         "value": 18.9,
         "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 24.1,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 14.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 18,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 18.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 11.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 20.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 32.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 27.7,
+        "source": "agri24"
       }
     ]
   },
@@ -1068,8 +1156,8 @@
     "title": "Сбор картофеля · отдельные годы",
     "group": "Сельское хозяйство",
     "unit": "тыс. т",
-    "territory": "Территория в ретроспективе сборника 1990 года",
-    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75.",
+    "territory": "Чувашия",
+    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75. С 1990 года — данные «Моего города» по хозяйствам всех категорий.",
     "kind": "time",
     "points": [
       {
@@ -1086,6 +1174,46 @@
         "period": "1989",
         "value": 767,
         "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 931.6,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 939.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 574.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 678.5,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 266.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 549.9,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 342.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 326.1,
+        "source": "agri24"
       }
     ]
   },
@@ -1150,8 +1278,8 @@
     "title": "Урожайность картофеля · отдельные годы",
     "group": "Сельское хозяйство",
     "unit": "ц/га",
-    "territory": "Территория в ретроспективе сборника 1990 года",
-    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75.",
+    "territory": "Чувашия",
+    "method": "Годовые значения выделены отдельно от многолетних средних. Таблица на с. 75. С 1990 года — данные «Моего города» по хозяйствам всех категорий.",
     "kind": "time",
     "points": [
       {
@@ -1168,6 +1296,46 @@
         "period": "1989",
         "value": 112,
         "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 140,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 147,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 96,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 145,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 80,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 207,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 184,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 197,
+        "source": "agri24"
       }
     ]
   },
@@ -6621,7 +6789,7 @@
     "title": "Какая доля жителей уезда жила в его главном городе",
     "group": "Уезды",
     "unit": "%",
-    "territory": "Шесть уездов",
+    "territory": "Восемь уездов",
     "method": "Население уездного города, делённое на население всего уезда, включая этот город. Расчёт по одной переписи, округление до десятых.",
     "kind": "categories",
     "points": [
@@ -6633,9 +6801,21 @@
       },
       {
         "period": "1897",
+        "value": 5.0,
+        "source": "kazan",
+        "label": "Козьмодемьянск"
+      },
+      {
+        "period": "1897",
         "value": 3.7,
         "label": "Чебоксары",
         "source": "kazan"
+      },
+      {
+        "period": "1897",
+        "value": 2.6,
+        "source": "kazan",
+        "label": "Тетюши"
       },
       {
         "period": "1897",
@@ -7089,6 +7269,18 @@
         "value": 3786.6,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 4610.7,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 3480.2,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -7136,6 +7328,18 @@
         "value": 42.7,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 22.9,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 53.4,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -7183,6 +7387,18 @@
         "value": 158481,
         "source": "simb",
         "label": "Курмышский"
+      },
+      {
+        "period": "1897",
+        "value": 100349,
+        "source": "kazan",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1897",
+        "value": 181111,
+        "source": "kazan",
+        "label": "Тетюшский"
       }
     ]
   },
@@ -7191,8 +7407,8 @@
     "title": "Вся посевная площадь",
     "group": "Земледелие",
     "unit": "тыс. га",
-    "territory": "Чувашская АССР",
-    "method": "Сборник 1990 года, с. 73. Посевные площади в хозяйствах всех категорий. Каждый год показан отдельно.",
+    "territory": "Чувашия",
+    "method": "Сборник 1990 года, с. 73. Посевные площади в хозяйствах всех категорий. С 1990 года — данные «Моего города» по хозяйствам всех категорий.",
     "kind": "time",
     "points": [
       {
@@ -7234,6 +7450,46 @@
         "period": "1989",
         "value": 800.5,
         "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 799.9,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 770.6,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 683.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 551.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 561.1,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 554.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 550.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 553.5,
+        "source": "agri24"
       }
     ]
   },
@@ -7344,8 +7600,8 @@
     "title": "Площадь под картофелем",
     "group": "Земледелие",
     "unit": "тыс. га",
-    "territory": "Чувашская АССР",
-    "method": "Сборник 1990 года, с. 73. Посевные площади в хозяйствах всех категорий. Каждый год показан отдельно.",
+    "territory": "Чувашия",
+    "method": "Сборник 1990 года, с. 73. Посевные площади в хозяйствах всех категорий. С 1990 года — данные «Моего города» по хозяйствам всех категорий.",
     "kind": "time",
     "points": [
       {
@@ -7387,6 +7643,46 @@
         "period": "1989",
         "value": 68.3,
         "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 67.1,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 64.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 62.1,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 47.1,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 50.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 26.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 18.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 16.5,
+        "source": "agri24"
       }
     ]
   },
@@ -10444,6 +10740,3187 @@
         "period": "2026",
         "value": 183.1,
         "source": "inflParts"
+      }
+    ]
+  },
+  {
+    "id": "nadels",
+    "title": "Надельная земля в составе крестьянских земель",
+    "group": "Уезды",
+    "unit": "%",
+    "territory": "Казанская и Симбирская губернии",
+    "method": "Знаменатель — вся земля крестьян данного уезда.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1905",
+        "value": 87.1,
+        "source": "imperialLand",
+        "label": "Алатырский"
+      },
+      {
+        "period": "1905",
+        "value": 95.3,
+        "source": "imperialLand",
+        "label": "Буинский"
+      },
+      {
+        "period": "1905",
+        "value": 99.9,
+        "source": "imperialLand",
+        "label": "Козьмодемьянский"
+      },
+      {
+        "period": "1905",
+        "value": 83.6,
+        "source": "imperialLand",
+        "label": "Курмышский"
+      },
+      {
+        "period": "1905",
+        "value": 96.8,
+        "source": "imperialLand",
+        "label": "Тетюшский"
+      },
+      {
+        "period": "1905",
+        "value": 98.1,
+        "source": "imperialLand",
+        "label": "Чебоксарский"
+      },
+      {
+        "period": "1905",
+        "value": 98.7,
+        "source": "imperialLand",
+        "label": "Цивильский"
+      },
+      {
+        "period": "1905",
+        "value": 99.6,
+        "source": "imperialLand",
+        "label": "Ядринский"
+      }
+    ]
+  },
+  {
+    "id": "peasantArea",
+    "title": "Площадь наделов",
+    "group": "Уезды",
+    "unit": "десятин",
+    "territory": "Казанская и Симбирская губернии",
+    "method": "Восемь уездов. Группы по прежней принадлежности крестьян.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1905",
+        "value": 1158944,
+        "source": "imperialLand",
+        "label": "Государственные"
+      },
+      {
+        "period": "1905",
+        "value": 317670,
+        "source": "imperialLand",
+        "label": "Удельные"
+      },
+      {
+        "period": "1905",
+        "value": 144806,
+        "source": "imperialLand",
+        "label": "Владельческие"
+      }
+    ]
+  },
+  {
+    "id": "byEstate",
+    "title": "Наделы по происхождению крестьян",
+    "group": "Уезды",
+    "unit": "десятин на двор",
+    "territory": "Казанская и Симбирская губернии",
+    "method": "Восемь уездов. Группы по прежней принадлежности крестьян.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1905",
+        "value": 7.5,
+        "source": "imperialLand",
+        "label": "Государственные"
+      },
+      {
+        "period": "1905",
+        "value": 6.8,
+        "source": "imperialLand",
+        "label": "Удельные"
+      },
+      {
+        "period": "1905",
+        "value": 4.5,
+        "source": "imperialLand",
+        "label": "Владельческие"
+      }
+    ]
+  },
+  {
+    "id": "works1900",
+    "title": "Производства в Чебоксарском уезде",
+    "group": "Уезды",
+    "unit": "предприятий",
+    "territory": "Чебоксарский уезд",
+    "method": "Вароваренные и скипидарные заводы в статье учтены вместе.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1900",
+        "value": 5,
+        "source": "countyTrade",
+        "label": "Вароваренные и скипидарные"
+      },
+      {
+        "period": "1900",
+        "value": 4,
+        "source": "countyTrade",
+        "label": "Лесопилки"
+      },
+      {
+        "period": "1900",
+        "value": 1,
+        "source": "countyTrade",
+        "label": "Механический завод"
+      },
+      {
+        "period": "1900",
+        "value": 1,
+        "source": "countyTrade",
+        "label": "Винокуренный завод"
+      }
+    ]
+  },
+  {
+    "id": "schoolTs",
+    "title": "Начальные школы · Цивильский уезд",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Цивильский уезд",
+    "method": "По ведомствам и учредителям. Таблица 2.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1889",
+        "value": 4,
+        "source": "ruralStudy",
+        "label": "Сельских обществ"
+      },
+      {
+        "period": "1889",
+        "value": 21,
+        "source": "ruralStudy",
+        "label": "Земские"
+      },
+      {
+        "period": "1889",
+        "value": 4,
+        "source": "ruralStudy",
+        "label": "Министерские"
+      },
+      {
+        "period": "1889",
+        "value": 27,
+        "source": "ruralStudy",
+        "label": "Церковные"
+      },
+      {
+        "period": "1889",
+        "value": 16,
+        "source": "ruralStudy",
+        "label": "Братские"
+      }
+    ]
+  },
+  {
+    "id": "schoolCh",
+    "title": "Начальные школы · Чебоксарский уезд",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Чебоксарский уезд",
+    "method": "По ведомствам и учредителям. Таблица 2.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1889",
+        "value": 12,
+        "source": "ruralStudy",
+        "label": "Сельских обществ"
+      },
+      {
+        "period": "1889",
+        "value": 17,
+        "source": "ruralStudy",
+        "label": "Земские"
+      },
+      {
+        "period": "1889",
+        "value": 3,
+        "source": "ruralStudy",
+        "label": "Министерские"
+      },
+      {
+        "period": "1889",
+        "value": 26,
+        "source": "ruralStudy",
+        "label": "Церковные"
+      },
+      {
+        "period": "1889",
+        "value": 5,
+        "source": "ruralStudy",
+        "label": "Братские"
+      }
+    ]
+  },
+  {
+    "id": "schoolYa",
+    "title": "Начальные школы · Ядринский уезд",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Ядринский уезд",
+    "method": "По ведомствам и учредителям. Таблица 2.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1889",
+        "value": 12,
+        "source": "ruralStudy",
+        "label": "Сельских обществ"
+      },
+      {
+        "period": "1889",
+        "value": 14,
+        "source": "ruralStudy",
+        "label": "Земские"
+      },
+      {
+        "period": "1889",
+        "value": 5,
+        "source": "ruralStudy",
+        "label": "Министерские"
+      },
+      {
+        "period": "1889",
+        "value": 61,
+        "source": "ruralStudy",
+        "label": "Церковные"
+      },
+      {
+        "period": "1889",
+        "value": 4,
+        "source": "ruralStudy",
+        "label": "Братские"
+      }
+    ]
+  },
+  {
+    "id": "teachers02",
+    "title": "Где учились учителя Ядринского уезда",
+    "group": "Образование",
+    "unit": "человек",
+    "territory": "Ядринский уезд",
+    "method": "Сумма граф по 33 учителям и 39 учительницам. Таблица 3.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1902",
+        "value": 2,
+        "source": "ruralStudy",
+        "label": "Гимназия"
+      },
+      {
+        "period": "1902",
+        "value": 9,
+        "source": "ruralStudy",
+        "label": "Прогимназия"
+      },
+      {
+        "period": "1902",
+        "value": 13,
+        "source": "ruralStudy",
+        "label": "Казанская женская школа"
+      },
+      {
+        "period": "1902",
+        "value": 7,
+        "source": "ruralStudy",
+        "label": "Учительская семинария"
+      },
+      {
+        "period": "1902",
+        "value": 4,
+        "source": "ruralStudy",
+        "label": "Епархиальное училище"
+      },
+      {
+        "period": "1902",
+        "value": 14,
+        "source": "ruralStudy",
+        "label": "Симбирская чувашская школа"
+      },
+      {
+        "period": "1902",
+        "value": 7,
+        "source": "ruralStudy",
+        "label": "Городское и уездное училище"
+      },
+      {
+        "period": "1902",
+        "value": 15,
+        "source": "ruralStudy",
+        "label": "Начальное училище"
+      },
+      {
+        "period": "1902",
+        "value": 1,
+        "source": "ruralStudy",
+        "label": "Домашнее образование"
+      }
+    ]
+  },
+  {
+    "id": "literacy97",
+    "title": "Грамотность в возрасте от 9 до 49 лет",
+    "group": "Образование",
+    "unit": "%",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "Доля грамотных среди мужчин и женщин соответствующего возраста. Сборник 1990 года, с. 42.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1897",
+        "value": 25.8,
+        "source": "sov",
+        "label": "Мужчины"
+      },
+      {
+        "period": "1897",
+        "value": 5.8,
+        "source": "sov",
+        "label": "Женщины"
+      }
+    ]
+  },
+  {
+    "id": "ryeCheb",
+    "title": "Рожь · Чебоксарский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 43.2,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 32.5,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 58.9,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 53.4,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 36.9,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 51.9,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 62.4,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 92.4,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 51.2,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 20.5,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "oatsCheb",
+    "title": "Овёс · Чебоксарский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 47.6,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 11.5,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 63.2,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 41,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 24,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 34.4,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 16.6,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 97.8,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 53.8,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 2.9,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "speltCheb",
+    "title": "Полба · Чебоксарский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 43.2,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 20,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 59.6,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 39.4,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 26.5,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 40.3,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 19.3,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 67.4,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 45.4,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 2.9,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "rainCheb",
+    "title": "Осадки за апрель–июнь · Мариинский Посад",
+    "group": "Земледелие",
+    "unit": "мм",
+    "territory": "Мариинский Посад",
+    "method": "С. 92. Сумма за три месяца на метеостанции. За 1897 год оставлен печатный итог 104 мм. Сумма отдельных месяцев даёт 115 мм.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 104,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 96.3,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 166,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 121.2,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 79.2,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 148.4,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 148,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 157.6,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 68.7,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 22.4,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "ryeTsiv",
+    "title": "Рожь · Цивильский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Цивильский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 31.7,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 34.3,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 70.8,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 69.6,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 44.9,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 55.5,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 72.2,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 100.9,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 39.4,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 17.6,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "oatsTsiv",
+    "title": "Овёс · Цивильский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Цивильский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 46.3,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 15.1,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 74.6,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 35.8,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 26.8,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 48.2,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 34.1,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 86.5,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 44.1,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 8.5,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "speltTsiv",
+    "title": "Полба · Цивильский уезд",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Цивильский уезд",
+    "method": "Средний сбор на десятину в уезде. С. 92. Один пуд с десятины равен примерно 15 кг с гектара.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 42.9,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 20,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 72.8,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 35.3,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 25.4,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 50,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 39.6,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 89.4,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 39.8,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 14.3,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "rainTsiv",
+    "title": "Осадки за апрель–июнь · Ковали",
+    "group": "Земледелие",
+    "unit": "мм",
+    "territory": "Ковали",
+    "method": "С. 92. Сумма за три месяца на метеостанции.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 84.9,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 73.9,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 95.4,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 111.1,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 88.8,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 146.8,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 83.4,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 129.4,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 85,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 79.3,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "threeRye",
+    "title": "Рожь · три уезда",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "С. 91. Средний урожай за отдельные годы, выбранные автором. Показаны только опубликованные значения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1898",
+        "value": 34.7,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 70,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 45,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 81,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 19,
+        "source": "soil"
+      },
+      {
+        "period": "1908",
+        "value": 68,
+        "source": "soil"
+      },
+      {
+        "period": "1911",
+        "value": 29,
+        "source": "soil"
+      },
+      {
+        "period": "1913",
+        "value": 75,
+        "source": "soil"
+      },
+      {
+        "period": "1921",
+        "value": 5,
+        "source": "soil"
+      },
+      {
+        "period": "1922",
+        "value": 35.3,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "threeOats",
+    "title": "Овёс · три уезда",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "С. 91. Средний урожай за отдельные годы, выбранные автором. Показаны только опубликованные значения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1898",
+        "value": 12.3,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 81,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 42,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 78,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 9,
+        "source": "soil"
+      },
+      {
+        "period": "1908",
+        "value": 42,
+        "source": "soil"
+      },
+      {
+        "period": "1911",
+        "value": 27,
+        "source": "soil"
+      },
+      {
+        "period": "1913",
+        "value": 59,
+        "source": "soil"
+      },
+      {
+        "period": "1921",
+        "value": 0,
+        "source": "soil"
+      },
+      {
+        "period": "1922",
+        "value": 26.6,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "threeWheat",
+    "title": "Пшеница · три уезда",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "С. 91. Средний урожай за отдельные годы, выбранные автором. Показаны только опубликованные значения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1898",
+        "value": 23.4,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 65.2,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 44.7,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 76.7,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 11.9,
+        "source": "soil"
+      },
+      {
+        "period": "1908",
+        "value": 45,
+        "source": "soil"
+      },
+      {
+        "period": "1911",
+        "value": 22.6,
+        "source": "soil"
+      },
+      {
+        "period": "1913",
+        "value": 54.6,
+        "source": "soil"
+      },
+      {
+        "period": "1921",
+        "value": 0,
+        "source": "soil"
+      },
+      {
+        "period": "1922",
+        "value": 15.1,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "threeSpelt",
+    "title": "Полба · три уезда",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "С. 91. Средний урожай за отдельные годы, выбранные автором. Показаны только опубликованные значения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1898",
+        "value": 22,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 77.4,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 47.3,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 77,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 10,
+        "source": "soil"
+      },
+      {
+        "period": "1908",
+        "value": 18,
+        "source": "soil"
+      },
+      {
+        "period": "1911",
+        "value": 26.6,
+        "source": "soil"
+      },
+      {
+        "period": "1913",
+        "value": 57.4,
+        "source": "soil"
+      },
+      {
+        "period": "1921",
+        "value": 0,
+        "source": "soil"
+      },
+      {
+        "period": "1922",
+        "value": 29.2,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "threeBarley",
+    "title": "Ячмень · три уезда",
+    "group": "Земледелие",
+    "unit": "пудов с десятины",
+    "territory": "Чебоксарский, Цивильский и Ядринский уезды",
+    "method": "С. 91. Средний урожай за отдельные годы, выбранные автором. Показаны только опубликованные значения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1898",
+        "value": 16.4,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 88.8,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 47.3,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 87,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 8.1,
+        "source": "soil"
+      },
+      {
+        "period": "1908",
+        "value": 48.1,
+        "source": "soil"
+      },
+      {
+        "period": "1911",
+        "value": 24.4,
+        "source": "soil"
+      },
+      {
+        "period": "1913",
+        "value": 67.7,
+        "source": "soil"
+      },
+      {
+        "period": "1921",
+        "value": 0,
+        "source": "soil"
+      },
+      {
+        "period": "1922",
+        "value": 24.9,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "title": "Общеобразовательные школы",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Чувашия",
+    "method": "На начало учебного года. Например, 1914 означает 1914/15. Сборник 1990 года, с. 43.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1914",
+        "value": 463,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 1044,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 1150,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 1067,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 834,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 756,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 739,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 721,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "primary",
+    "title": "Начальные школы",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Чувашия",
+    "method": "На начало учебного года. Например, 1914 означает 1914/15. Сборник 1990 года, с. 43.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1914",
+        "value": 448,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 556,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 550,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 291,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 213,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 106,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 92,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 87,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "secondary",
+    "title": "Средние школы",
+    "group": "Образование",
+    "unit": "школ",
+    "territory": "Чувашия",
+    "method": "На начало учебного года. Например, 1914 означает 1914/15. Сборник 1990 года, с. 43.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1914",
+        "value": 6,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 129,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 92,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 168,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 251,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 317,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 341,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 382,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "teachers",
+    "title": "Учителя общеобразовательных школ",
+    "group": "Образование",
+    "unit": "тыс. человек",
+    "territory": "Чувашия",
+    "method": "На начало учебного года. Например, 1914 означает 1914/15. Сборник 1990 года, с. 43.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1914",
+        "value": 0.9,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 7.3,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 10,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 11.6,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 14.9,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 14,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 14.4,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 14.8,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "pupils",
+    "title": "Учащиеся общеобразовательных школ",
+    "group": "Образование",
+    "unit": "тыс. человек",
+    "territory": "Чувашия",
+    "method": "На начало учебного года. Например, 1914 означает 1914/15. Сборник 1990 года, с. 43.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1914",
+        "value": 29.9,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 184.3,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 209,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 199.9,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 290.9,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 247.4,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 226.2,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 212.5,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "libraries",
+    "title": "Массовые библиотеки",
+    "group": "Образование",
+    "unit": "библиотек",
+    "territory": "Чувашия",
+    "method": "Ретроспектива сборника 1990 года, с. 45.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1913",
+        "value": 5,
+        "source": "sov"
+      },
+      {
+        "period": "1927",
+        "value": 79,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 858,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 872,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 857,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 726,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 743,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 749,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 754,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "urbanLib",
+    "title": "Массовые библиотеки в городах",
+    "group": "Образование",
+    "unit": "библиотек",
+    "territory": "Чувашия",
+    "method": "Ретроспектива сборника 1990 года, с. 45.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1913",
+        "value": 5,
+        "source": "sov"
+      },
+      {
+        "period": "1927",
+        "value": 6,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 85,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 118,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 110,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 191,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 146,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 148,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 148,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "libBooks",
+    "title": "Фонды массовых библиотек",
+    "group": "Образование",
+    "unit": "тыс. экземпляров",
+    "territory": "Чувашия",
+    "method": "Ретроспектива сборника 1990 года, с. 45.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1913",
+        "value": 10,
+        "source": "sov"
+      },
+      {
+        "period": "1927",
+        "value": 189.4,
+        "source": "sov"
+      },
+      {
+        "period": "1940",
+        "value": 870.5,
+        "source": "sov"
+      },
+      {
+        "period": "1950",
+        "value": 1721.9,
+        "source": "sov"
+      },
+      {
+        "period": "1960",
+        "value": 4895,
+        "source": "sov"
+      },
+      {
+        "period": "1970",
+        "value": 7173,
+        "source": "sov"
+      },
+      {
+        "period": "1980",
+        "value": 9450,
+        "source": "sov"
+      },
+      {
+        "period": "1985",
+        "value": 11076.6,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 11830.8,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "landUse",
+    "title": "Земля Чувашии в 1990 году",
+    "group": "Земледелие",
+    "unit": "тыс. га",
+    "territory": "Чувашия",
+    "method": "Территория на 1 января по сборнику 1990 года, с. 12. Угодья и пашня по таблице 1.7.5, посевы по 1.7.6. Доли посевов составляют 799 / 1 834,32 и 799 / 828,9. В отдельном ряду «Моего города» для 1990 года указано 799,9 тыс. га.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "1990",
+        "value": 1834.32,
+        "source": "sov",
+        "label": "Вся территория"
+      },
+      {
+        "period": "1990",
+        "value": 1029.7,
+        "source": "land90",
+        "label": "Сельхозугодья"
+      },
+      {
+        "period": "1990",
+        "value": 828.9,
+        "source": "land90",
+        "label": "Пашня"
+      },
+      {
+        "period": "1990",
+        "value": 799,
+        "source": "land90",
+        "label": "Посевы"
+      }
+    ]
+  },
+  {
+    "id": "tractors",
+    "title": "Тракторы",
+    "group": "Земледелие",
+    "unit": "штук",
+    "territory": "Чувашская АССР",
+    "method": "На начало года. Сборник 1990 года, с. 71. Физические единицы.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1934",
+        "value": 242,
+        "source": "sov"
+      },
+      {
+        "period": "1941",
+        "value": 1321,
+        "source": "sov"
+      },
+      {
+        "period": "1951",
+        "value": 1653,
+        "source": "sov"
+      },
+      {
+        "period": "1961",
+        "value": 3185,
+        "source": "sov"
+      },
+      {
+        "period": "1971",
+        "value": 7678,
+        "source": "sov"
+      },
+      {
+        "period": "1981",
+        "value": 12169,
+        "source": "sov"
+      },
+      {
+        "period": "1986",
+        "value": 15962,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 14038,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "arablePer",
+    "title": "Пашня на условный трактор",
+    "group": "Земледелие",
+    "unit": "га",
+    "territory": "Чувашская АССР",
+    "method": "На начало года. Сборник 1990 года, с. 71. Нагрузка рассчитана на условный эталонный трактор, с поправкой на мощность.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1941",
+        "value": 2675,
+        "source": "sov"
+      },
+      {
+        "period": "1951",
+        "value": 1823,
+        "source": "sov"
+      },
+      {
+        "period": "1961",
+        "value": 727,
+        "source": "sov"
+      },
+      {
+        "period": "1971",
+        "value": 156,
+        "source": "sov"
+      },
+      {
+        "period": "1981",
+        "value": 72,
+        "source": "sov"
+      },
+      {
+        "period": "1986",
+        "value": 57,
+        "source": "sov"
+      },
+      {
+        "period": "1989",
+        "value": 70,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "cattle",
+    "title": "Крупный рогатый скот",
+    "group": "Животноводство",
+    "unit": "тыс. голов",
+    "territory": "Чувашия",
+    "method": "На начало года, хозяйства всех категорий. По 1990 год включительно — с. 77 сборника 1990 года.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1916",
+        "value": 174,
+        "source": "sov"
+      },
+      {
+        "period": "1935",
+        "value": 213.4,
+        "source": "sov"
+      },
+      {
+        "period": "1941",
+        "value": 160,
+        "source": "sov"
+      },
+      {
+        "period": "1946",
+        "value": 252.9,
+        "source": "sov"
+      },
+      {
+        "period": "1951",
+        "value": 247.4,
+        "source": "sov"
+      },
+      {
+        "period": "1956",
+        "value": 291.3,
+        "source": "sov"
+      },
+      {
+        "period": "1961",
+        "value": 273.5,
+        "source": "sov"
+      },
+      {
+        "period": "1971",
+        "value": 430.9,
+        "source": "sov"
+      },
+      {
+        "period": "1981",
+        "value": 506.7,
+        "source": "sov"
+      },
+      {
+        "period": "1986",
+        "value": 553.6,
+        "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 526.2,
+        "source": "sov"
+      },
+      {
+        "period": "1991",
+        "value": 526.1,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 454.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 343.9,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 261.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 223,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 196.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 193,
+        "source": "agri24"
+      },
+      {
+        "period": "2025",
+        "value": 196.2,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "cows",
+    "title": "Коровы",
+    "group": "Животноводство",
+    "unit": "тыс. голов",
+    "territory": "Чувашия",
+    "method": "На начало года, хозяйства всех категорий. По 1990 год включительно — с. 77 сборника 1990 года.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1916",
+        "value": 117,
+        "source": "sov"
+      },
+      {
+        "period": "1935",
+        "value": 124.9,
+        "source": "sov"
+      },
+      {
+        "period": "1941",
+        "value": 101.8,
+        "source": "sov"
+      },
+      {
+        "period": "1946",
+        "value": 130.8,
+        "source": "sov"
+      },
+      {
+        "period": "1951",
+        "value": 129,
+        "source": "sov"
+      },
+      {
+        "period": "1956",
+        "value": 145.1,
+        "source": "sov"
+      },
+      {
+        "period": "1961",
+        "value": 154.8,
+        "source": "sov"
+      },
+      {
+        "period": "1971",
+        "value": 205.8,
+        "source": "sov"
+      },
+      {
+        "period": "1981",
+        "value": 220,
+        "source": "sov"
+      },
+      {
+        "period": "1986",
+        "value": 217,
+        "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 203.2,
+        "source": "sov"
+      }
+    ]
+  },
+  {
+    "id": "pigs",
+    "title": "Свиньи",
+    "group": "Животноводство",
+    "unit": "тыс. голов",
+    "territory": "Чувашия",
+    "method": "На начало года, хозяйства всех категорий. По 1990 год включительно — с. 77 сборника 1990 года.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1916",
+        "value": 136,
+        "source": "sov"
+      },
+      {
+        "period": "1935",
+        "value": 191.4,
+        "source": "sov"
+      },
+      {
+        "period": "1941",
+        "value": 95.1,
+        "source": "sov"
+      },
+      {
+        "period": "1946",
+        "value": 116.8,
+        "source": "sov"
+      },
+      {
+        "period": "1951",
+        "value": 141.4,
+        "source": "sov"
+      },
+      {
+        "period": "1956",
+        "value": 158.6,
+        "source": "sov"
+      },
+      {
+        "period": "1961",
+        "value": 280.8,
+        "source": "sov"
+      },
+      {
+        "period": "1971",
+        "value": 476,
+        "source": "sov"
+      },
+      {
+        "period": "1981",
+        "value": 516.3,
+        "source": "sov"
+      },
+      {
+        "period": "1986",
+        "value": 543.2,
+        "source": "sov"
+      },
+      {
+        "period": "1990",
+        "value": 513.3,
+        "source": "sov"
+      },
+      {
+        "period": "1991",
+        "value": 507.8,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 360.5,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 280.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 154.1,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 212.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 165,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 143.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2025",
+        "value": 120,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "grainArea",
+    "title": "Посевы зерновых в 1990–2024 годах",
+    "group": "Сельское хозяйство",
+    "unit": "тыс. га",
+    "territory": "Чувашия",
+    "method": "Годовые значения по таблице «Сельское хозяйство».",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1990",
+        "value": 401.9,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 350.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 295.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 216.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 254.9,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 284.9,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 293.3,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 280,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "grainHarvest",
+    "title": "Валовой сбор зерна",
+    "group": "Сельское хозяйство",
+    "unit": "тыс. т",
+    "territory": "Чувашия",
+    "method": "Годовые значения по таблице «Сельское хозяйство».",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1990",
+        "value": 946.9,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 483.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 500.8,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 391,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 129.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 561.5,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 940.5,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 772.5,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "milk",
+    "title": "Производство молока",
+    "group": "Сельское хозяйство",
+    "unit": "тыс. т",
+    "territory": "Чувашия",
+    "method": "Годовые значения по таблице «Сельское хозяйство».",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1990",
+        "value": 618.7,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 566.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 465.7,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 434.2,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 485.9,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 407.6,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 439.1,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 494.9,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "milkYield",
+    "title": "Надой молока на корову",
+    "group": "Сельское хозяйство",
+    "unit": "кг в год",
+    "territory": "Чувашия",
+    "method": "Годовые значения по таблице «Сельское хозяйство».",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1990",
+        "value": 3082,
+        "source": "agri24"
+      },
+      {
+        "period": "1995",
+        "value": 2711,
+        "source": "agri24"
+      },
+      {
+        "period": "2000",
+        "value": 2360,
+        "source": "agri24"
+      },
+      {
+        "period": "2005",
+        "value": 2881,
+        "source": "agri24"
+      },
+      {
+        "period": "2010",
+        "value": 4158,
+        "source": "agri24"
+      },
+      {
+        "period": "2015",
+        "value": 4905,
+        "source": "agri24"
+      },
+      {
+        "period": "2020",
+        "value": 6186,
+        "source": "agri24"
+      },
+      {
+        "period": "2024",
+        "value": 8011,
+        "source": "agri24"
+      }
+    ]
+  },
+  {
+    "id": "shareRu",
+    "title": "Доля горожан в России",
+    "group": "Демография",
+    "unit": "%",
+    "territory": "Россия",
+    "method": "Переписи населения. Для последней переписи указан год фактического проведения.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1926",
+        "value": 17.7,
+        "source": "ruUrban"
+      },
+      {
+        "period": "1939",
+        "value": 33.5,
+        "source": "ruUrban"
+      },
+      {
+        "period": "1959",
+        "value": 52.3,
+        "source": "ruUrban"
+      },
+      {
+        "period": "1970",
+        "value": 62.2,
+        "source": "ruUrban"
+      },
+      {
+        "period": "1979",
+        "value": 69.1,
+        "source": "ruUrban"
+      },
+      {
+        "period": "1989",
+        "value": 73.5,
+        "source": "ruUrban"
+      },
+      {
+        "period": "2002",
+        "value": 73.3,
+        "source": "ruUrban"
+      },
+      {
+        "period": "2010",
+        "value": 73.7,
+        "source": "ruUrban"
+      },
+      {
+        "period": "2021",
+        "value": 74.8,
+        "source": "ruUrban21"
+      }
+    ]
+  },
+  {
+    "id": "city0",
+    "title": "Население города · Чебоксары",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Чебоксары",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 104.4,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 216.1,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 307.6,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 419.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 440.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 453.7,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 497.8,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 497.1,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city1",
+    "title": "Население города · Новочебоксарск",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Новочебоксарск",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1970",
+        "value": 38.9,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 85.3,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 114.8,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 125.9,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 124.1,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 120.4,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 120.4,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city2",
+    "title": "Население города · Канаш",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Канаш",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 33.6,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 40.7,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 46.9,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 54.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 50.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 45.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 44.4,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 43,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city3",
+    "title": "Население города · Алатырь",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Алатырь",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 40.1,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 43.5,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 45.3,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 46.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 43.2,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 38.2,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 32.3,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 31,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city4",
+    "title": "Население города · Шумерля",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Шумерля",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 30.2,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 33.8,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 37.3,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 42,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 36.2,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 31.7,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 26.9,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 25.6,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city5",
+    "title": "Население города · Цивильск",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Цивильск",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 5.9,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 7.4,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 8,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 10.1,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 13,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 13.5,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 12.8,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 12.9,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city6",
+    "title": "Население города · Ядрин",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Ядрин",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 6.3,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 6.8,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 7.3,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 10.1,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 10.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 9.6,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 7.9,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 7.6,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city7",
+    "title": "Население города · Мариинский Посад",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Мариинский Посад",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 8.8,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 10.2,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 10,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 10.4,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 10.3,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 9.1,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 7.9,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 7.5,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "city8",
+    "title": "Население города · Козловка",
+    "group": "Города",
+    "unit": "тыс. человек",
+    "territory": "Козловка",
+    "method": "Город без остальной территории городского округа. До 2021 года — переписи, 2025 год — оценка.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1959",
+        "value": 9.4,
+        "source": "towns25"
+      },
+      {
+        "period": "1970",
+        "value": 11.7,
+        "source": "towns25"
+      },
+      {
+        "period": "1979",
+        "value": 11.9,
+        "source": "towns25"
+      },
+      {
+        "period": "1989",
+        "value": 12.7,
+        "source": "towns25"
+      },
+      {
+        "period": "2002",
+        "value": 13.1,
+        "source": "towns25"
+      },
+      {
+        "period": "2010",
+        "value": 10.4,
+        "source": "towns25"
+      },
+      {
+        "period": "2021",
+        "value": 7.8,
+        "source": "towns25"
+      },
+      {
+        "period": "2025",
+        "value": 7.4,
+        "source": "towns25"
+      }
+    ]
+  },
+  {
+    "id": "raionPop",
+    "title": "Муниципальные районы · население",
+    "group": "Демография",
+    "unit": "человек",
+    "territory": "Чувашия",
+    "method": "Перепись 2020 года прошла в 2021-м. Районы и одноимённые городские округа показаны раздельно. Проценты даны по Чувашстату.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "2021",
+        "value": 14139,
+        "source": "district21",
+        "label": "Алатырский"
+      },
+      {
+        "period": "2021",
+        "value": 14273,
+        "source": "district21",
+        "label": "Аликовский"
+      },
+      {
+        "period": "2021",
+        "value": 32060,
+        "source": "district21",
+        "label": "Батыревский"
+      },
+      {
+        "period": "2021",
+        "value": 29450,
+        "source": "district21",
+        "label": "Вурнарский"
+      },
+      {
+        "period": "2021",
+        "value": 20699,
+        "source": "district21",
+        "label": "Ибресинский"
+      },
+      {
+        "period": "2021",
+        "value": 32460,
+        "source": "district21",
+        "label": "Канашский"
+      },
+      {
+        "period": "2021",
+        "value": 15497,
+        "source": "district21",
+        "label": "Козловский"
+      },
+      {
+        "period": "2021",
+        "value": 20913,
+        "source": "district21",
+        "label": "Комсомольский"
+      },
+      {
+        "period": "2021",
+        "value": 12961,
+        "source": "district21",
+        "label": "Красноармейский"
+      },
+      {
+        "period": "2021",
+        "value": 14133,
+        "source": "district21",
+        "label": "Красночетайский"
+      },
+      {
+        "period": "2021",
+        "value": 19353,
+        "source": "district21",
+        "label": "Мариинско-Посадский"
+      },
+      {
+        "period": "2021",
+        "value": 31277,
+        "source": "district21",
+        "label": "Моргаушский"
+      },
+      {
+        "period": "2021",
+        "value": 10732,
+        "source": "district21",
+        "label": "Порецкий"
+      },
+      {
+        "period": "2021",
+        "value": 20839,
+        "source": "district21",
+        "label": "Урмарский"
+      },
+      {
+        "period": "2021",
+        "value": 31944,
+        "source": "district21",
+        "label": "Цивильский"
+      },
+      {
+        "period": "2021",
+        "value": 62258,
+        "source": "district21",
+        "label": "Чебоксарский"
+      },
+      {
+        "period": "2021",
+        "value": 11961,
+        "source": "district21",
+        "label": "Шемуршинский"
+      },
+      {
+        "period": "2021",
+        "value": 7870,
+        "source": "district21",
+        "label": "Шумерлинский"
+      },
+      {
+        "period": "2021",
+        "value": 23366,
+        "source": "district21",
+        "label": "Ядринский"
+      },
+      {
+        "period": "2021",
+        "value": 15793,
+        "source": "district21",
+        "label": "Яльчикский"
+      },
+      {
+        "period": "2021",
+        "value": 12720,
+        "source": "district21",
+        "label": "Янтиковский"
+      }
+    ]
+  },
+  {
+    "id": "raionChange",
+    "title": "Муниципальные районы · изменение численности",
+    "group": "Демография",
+    "unit": "%",
+    "territory": "Чувашия",
+    "method": "Перепись 2020 года прошла в 2021-м. Районы и одноимённые городские округа показаны раздельно. Проценты даны по Чувашстату.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "2010–2021",
+        "value": -18,
+        "source": "district21",
+        "label": "Алатырский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -21.9,
+        "source": "district21",
+        "label": "Аликовский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -17,
+        "source": "district21",
+        "label": "Батыревский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -17.9,
+        "source": "district21",
+        "label": "Вурнарский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -21,
+        "source": "district21",
+        "label": "Ибресинский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -18.3,
+        "source": "district21",
+        "label": "Канашский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -28.4,
+        "source": "district21",
+        "label": "Козловский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -22.4,
+        "source": "district21",
+        "label": "Комсомольский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -19.2,
+        "source": "district21",
+        "label": "Красноармейский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -16.6,
+        "source": "district21",
+        "label": "Красночетайский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -19,
+        "source": "district21",
+        "label": "Мариинско-Посадский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -10.3,
+        "source": "district21",
+        "label": "Моргаушский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -23.3,
+        "source": "district21",
+        "label": "Порецкий"
+      },
+      {
+        "period": "2010–2021",
+        "value": -17.3,
+        "source": "district21",
+        "label": "Урмарский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -13.1,
+        "source": "district21",
+        "label": "Цивильский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -1.1,
+        "source": "district21",
+        "label": "Чебоксарский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -19,
+        "source": "district21",
+        "label": "Шемуршинский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -26.9,
+        "source": "district21",
+        "label": "Шумерлинский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -22,
+        "source": "district21",
+        "label": "Ядринский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -22.8,
+        "source": "district21",
+        "label": "Яльчикский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -22.5,
+        "source": "district21",
+        "label": "Янтиковский"
+      }
+    ]
+  },
+  {
+    "id": "okrPop",
+    "title": "Городские округа · население",
+    "group": "Демография",
+    "unit": "человек",
+    "territory": "Чувашия",
+    "method": "Перепись 2020 года прошла в 2021-м. Районы и одноимённые городские округа показаны раздельно. Проценты даны по Чувашстату.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "2021",
+        "value": 508069,
+        "source": "district21",
+        "label": "Чебоксарский"
+      },
+      {
+        "period": "2021",
+        "value": 32265,
+        "source": "district21",
+        "label": "Алатырский"
+      },
+      {
+        "period": "2021",
+        "value": 44354,
+        "source": "district21",
+        "label": "Канашский"
+      },
+      {
+        "period": "2021",
+        "value": 120650,
+        "source": "district21",
+        "label": "Новочебоксарский"
+      },
+      {
+        "period": "2021",
+        "value": 26873,
+        "source": "district21",
+        "label": "Шумерлинский"
+      }
+    ]
+  },
+  {
+    "id": "okrChange",
+    "title": "Городские округа · изменение численности",
+    "group": "Демография",
+    "unit": "%",
+    "territory": "Чувашия",
+    "method": "Перепись 2020 года прошла в 2021-м. Районы и одноимённые городские округа показаны раздельно. Проценты даны по Чувашстату.",
+    "kind": "categories",
+    "points": [
+      {
+        "period": "2010–2021",
+        "value": 9.4,
+        "source": "district21",
+        "label": "Чебоксарский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -15.5,
+        "source": "district21",
+        "label": "Алатырский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -2.7,
+        "source": "district21",
+        "label": "Канашский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -3,
+        "source": "district21",
+        "label": "Новочебоксарский"
+      },
+      {
+        "period": "2010–2021",
+        "value": -15.3,
+        "source": "district21",
+        "label": "Шумерлинский"
+      }
+    ]
+  },
+  {
+    "id": "daysCheb",
+    "title": "Дни с осадками с апреля по июнь · Мариинский Посад",
+    "group": "Земледелие",
+    "unit": "дней",
+    "territory": "Мариинский Посад",
+    "method": "С. 92. Напечатанные итоги по трём месяцам.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 33,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 21,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 31,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 33,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 21,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 24,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 21,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 43,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 33,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 13,
+        "source": "soil"
+      }
+    ]
+  },
+  {
+    "id": "daysTsiv",
+    "title": "Дни с осадками с апреля по июнь · Ковали",
+    "group": "Земледелие",
+    "unit": "дней",
+    "territory": "Ковали",
+    "method": "С. 92. Напечатанные итоги по трём месяцам.",
+    "kind": "time",
+    "points": [
+      {
+        "period": "1897",
+        "value": 29,
+        "source": "soil"
+      },
+      {
+        "period": "1898",
+        "value": 18,
+        "source": "soil"
+      },
+      {
+        "period": "1899",
+        "value": 33,
+        "source": "soil"
+      },
+      {
+        "period": "1900",
+        "value": 48,
+        "source": "soil"
+      },
+      {
+        "period": "1901",
+        "value": 20,
+        "source": "soil"
+      },
+      {
+        "period": "1902",
+        "value": 34,
+        "source": "soil"
+      },
+      {
+        "period": "1903",
+        "value": 22,
+        "source": "soil"
+      },
+      {
+        "period": "1904",
+        "value": 28,
+        "source": "soil"
+      },
+      {
+        "period": "1905",
+        "value": 36,
+        "source": "soil"
+      },
+      {
+        "period": "1906",
+        "value": 20,
+        "source": "soil"
       }
     ]
   }

@@ -6,7 +6,8 @@ let position = 0;
 let trigger;
 
 function setIndex(open) {
-  const visible = open && smallFolio.matches;
+  const visible = open;
+  setNotes(false);
   dialog.classList.toggle('index-open', visible);
   el('index-toggle').setAttribute('aria-expanded', String(visible));
   el('index-toggle').textContent = visible ? 'К материалу' : 'Все материалы';
@@ -24,6 +25,13 @@ function renderIndex() {
     button.type = 'button';
     title.textContent = item.title;
     date.textContent = [item.kind, item.date].filter(Boolean).join(' · ');
+    if (item.local) {
+      const thumb = document.createElement('img');
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.src = item.local;
+      button.append(thumb);
+    }
     button.append(title, date);
     button.addEventListener('click', () => {
       position = index;
@@ -45,11 +53,18 @@ function setZoom(expanded) {
   el('plate').scrollTo(0, 0);
 }
 
+function setNotes(visible) {
+  dialog.classList.toggle('show-notes', visible);
+  el('info').setAttribute('aria-expanded', String(visible));
+  el('notes').inert = !visible && !dialog.classList.contains('document-only');
+}
+
 function showItem() {
   const item = items[album[position]];
   setZoom(false);
   const hasImage = Boolean(item.local);
   dialog.classList.toggle('document-only', !hasImage);
+  setNotes(false);
   el('visual').hidden = el('plate').hidden = el('zoom').hidden = !hasImage;
   el('image-failure').hidden = true;
   el('photo').alt = item.title;
@@ -61,7 +76,11 @@ function showItem() {
   el('credit').textContent = item.author || '';
   el('annotation').textContent = item.description || '';
   el('annotation').hidden = !item.description;
-  el('original').href = item.source;
+  el('original').href = item.reference || item.source;
+  el('original').textContent = item.reference ? 'Данные ↗' : 'Открыть оригинал ↗';
+  el('map-ref').hidden = !item.reference;
+  el('map-ref').textContent = 'Картографическая основа ↗';
+  if (item.reference) el('map-ref').href = item.source;
   el('rights').textContent = item.license === 'PD' ? 'Общественное достояние' : item.license;
   el('rights').hidden = !item.licenseUrl || item.licenseUrl === item.original;
   if (item.licenseUrl) el('rights').href = item.licenseUrl;
@@ -81,9 +100,10 @@ document.querySelectorAll('[data-context]').forEach(button => {
   button.addEventListener('click', () => {
     trigger = button;
     const chapter = el(button.dataset.context);
-    album = albums[button.dataset.context];
-    position = button.dataset.exhibit ? album.indexOf(button.dataset.exhibit) : 0;
-    el('context-chapter').textContent = chapter.querySelector('h2').textContent;
+    const chronicle = button.dataset.timeline;
+    album = chronicle ? timeline : albums[button.dataset.context];
+    position = chronicle ? timeline.indexOf(chronicle) : (button.dataset.exhibit ? album.indexOf(button.dataset.exhibit) : 0);
+    el('context-chapter').textContent = chronicle ? 'Чувашия в четырёх десятилетиях' : chapter.querySelector('h2').textContent;
     const sign = dialog.querySelector('.document-sign');
     sign.setAttribute('viewBox', chapter.querySelector('.chapter-sign').getAttribute('viewBox'));
     sign.firstElementChild.setAttribute('href', '#orn-' + chapter.id);
@@ -95,7 +115,45 @@ document.querySelectorAll('[data-context]').forEach(button => {
   });
 });
 
-el('zoom').addEventListener('click', () => setZoom(!el('plate').classList.contains('enlarged')));
+function toggleScale(event) {
+  const box = el('plate');
+  const pic = el('photo');
+  const scale = Math.min(box.clientWidth / pic.naturalWidth, box.clientHeight / pic.naturalHeight);
+  const width = pic.naturalWidth * scale;
+  const height = pic.naturalHeight * scale;
+  const byPhoto = event.target === pic;
+  const x = byPhoto ? (event.offsetX - (box.clientWidth - width)/2) / width : 0.5;
+  const y = byPhoto ? (event.offsetY - (box.clientHeight - height)/2) / height : 0.5;
+  const expand = !box.classList.contains('enlarged');
+  if (expand) pic.style.setProperty('--enlargement', Math.max(box.clientWidth * 1.8, width * 2.3) + 'px');
+  setZoom(expand);
+  if (expand) {
+    box.scrollLeft = box.scrollWidth*x - box.clientWidth/2;
+    box.scrollTop = box.scrollHeight*y - box.clientHeight/2;
+  }
+}
+el('zoom').addEventListener('click', toggleScale);
+el('photo').addEventListener('click', toggleScale);
+el('info').addEventListener('click', () => {
+  setNotes(!dialog.classList.contains('show-notes'));
+  if (dialog.classList.contains('show-notes')) el('hide-notes').focus();
+});
+el('hide-notes').addEventListener('click', () => {setNotes(false); el('info').focus()});
+dialog.addEventListener('cancel', e => {
+  if(dialog.classList.contains('show-notes')) {e.preventDefault(); el('hide-notes').click()}
+  else if(dialog.classList.contains('index-open')) {e.preventDefault(); el('index-toggle').click()}
+  else if(el('plate').classList.contains('enlarged')) {e.preventDefault(); setZoom(false)}
+});
+let swipe;
+el('plate').addEventListener('touchstart', event => {
+  swipe = event.touches.length === 1 && !el('plate').classList.contains('enlarged') ? event.touches[0] : null;
+}, {passive:true});
+el('plate').addEventListener('touchend', event => {
+  if(!swipe) return;
+  const dx=event.changedTouches[0].clientX-swipe.clientX, dy=event.changedTouches[0].clientY-swipe.clientY;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.8) advance(dx<0 ? 1 : -1);
+  swipe=null;
+}, {passive:true});
 el('photo').addEventListener('error', () => {
   if (!el('photo').hasAttribute('src') || el('photo').naturalWidth) return;
   el('plate').hidden = el('zoom').hidden = true;
@@ -126,6 +184,27 @@ dialog.addEventListener('keydown', e => {
   }
 });
 
+for (const sheet of document.querySelectorAll('.cities-sheet')) {
+  const format = (v, sign = false) => v.toLocaleString('ru-RU', {
+    maximumFractionDigits: 1, signDisplay: sign ? 'exceptZero' : 'auto'
+  }).replace('-', '−');
+  for (const button of sheet.querySelectorAll('[data-year]')) {
+    button.addEventListener('click', () => {
+      const year = button.dataset.year;
+      sheet.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      sheet.querySelector('[data-selected]').textContent = year;
+      for (const row of sheet.querySelectorAll('[data-history]')) {
+        const series = JSON.parse(row.dataset.history);
+        const value = series[year];
+        const diff = (value/series[1989]-1)*100;
+        row.cells[2].textContent = value == null ? '—' : format(value);
+        row.cells[3].textContent = value == null ? '—' : format(diff,true)+'%';
+        row.cells[3].className = diff<0?'loss':diff>0?'gain':'';
+      }
+    });
+  }
+}
+
 function attachChart(figure) {
   const data = JSON.parse(figure.dataset.chart);
   const svg = figure.querySelector('.time-plot');
@@ -141,7 +220,7 @@ function attachChart(figure) {
     svg.append(marker);
     return marker;
   });
-  const companion = figure.closest('.pair-mortgages,.pair-prices,.pair-grain,.pair-grp,.pair-stock');
+  const companion = figure.closest('.pair-mortgages,.pair-prices,.pair-grain,.pair-grp,.pair-stock,.pair-countyRye,.pair-grainHarvest');
   const choose = (index, sync = true) => {
     if (sync && companion) {
       for (const other of companion.querySelectorAll('.time-chart')) {
@@ -295,3 +374,19 @@ query.addEventListener('keydown', event => {
 });
 window.addEventListener('hashchange', revealChart);
 document.fonts.ready.then(revealChart);
+
+// A printed URL can point directly at an image, including a map.
+function showPhotoLink() {
+  if (!location.hash.startsWith('#photo-')) return;
+  const key = location.hash.slice(7);
+  const chapter = Object.keys(albums).find(id => albums[id].includes(key));
+  if (!chapter) return;
+  const onFilm = timeline.includes(key);
+  const opener = onFilm ? document.querySelector('[data-timeline]') : el(chapter).querySelector('.ctx');
+  (onFilm ? el('photos') : el(chapter)).scrollIntoView({block:'start', behavior:'instant'});
+  opener.click();
+  position = album.indexOf(key);
+  showItem();
+}
+window.addEventListener('hashchange', showPhotoLink);
+document.fonts.ready.then(showPhotoLink);

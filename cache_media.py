@@ -40,7 +40,10 @@ def restore(item, path):
     from PIL import Image, ImageOps
 
     original = download(item["original"])
-    if "tileLevel" in item:
+    if "derivedMap" in item:
+        from draw_maps import render
+        image = render(item["derivedMap"], original)
+    elif "tileLevel" in item:
         image = zoom_image(item["original"], original, item["tileLevel"])
     elif item["original"].lower().endswith(".svg"):
         import fitz

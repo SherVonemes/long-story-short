@@ -48,11 +48,66 @@ def source_table(key):
          f'<div class="scroll-table"><table><thead><tr><th scope="col">Период и категория</th><th scope="col">{e(m["unit"])}</th>{head}</tr>'
          f'</thead><tbody>{"".join(rows)}</tbody></table></div></section>')
 
+def plate_figure(keys,title,unit,content,style=''):
+ tables=''.join(source_table(k) for k in keys)
+ return (f'<figure class="register-figure {style}"><h3>{e(title)}</h3><div class="unit">{e(unit)}</div>'
+         f'{content}<details><summary>Таблица и источники</summary>{tables}</details></figure>')
+
+def cells(rows):
+ return '<div class="number-pair">'+''.join(f'<div><span>{e(label)}</span><strong>{e(value)}</strong></div>' for label,value in rows)+'</div>'
+
+def comparison_table(head,rows):
+ def row(r,tag='td'):
+  return '<tr>'+''.join(f'<{tag} scope="col">{e(v)}</{tag}>' if tag=='th' else
+    (f'<th scope="row">{e(v)}</th>' if i==0 else f'<td>{e(v)}</td>') for i,v in enumerate(r))+'</tr>'
+ return '<table class="matrix"><thead>'+row(head,'th')+'</thead><tbody>'+''.join(row(r) for r in rows)+'</tbody></table>'
+
+def two_dates(keys,title,names,unit,territory):
+ points=[metrics[k]['points'] for k in keys]
+ dates=[period_text(p['period']) for p in points[0]]
+ if len(keys)==1:
+  vals=[p['value'] for p in points[0]]
+  content=cells(zip(dates,map(n,vals)))
+  delta=round(vals[1]-vals[0],2)
+  change=('+' if delta>0 else '')+n(delta).replace('-','−')
+  label={'allotment':change+' десятины на двор','womenOnFarms':change+' процентного пункта'}.get(keys[0])
+  if label:content+=f'<p class="pair-note">{label}</p>'
+ else:
+  rows=[]
+  for name,(a,b) in zip(names,points):
+   change=round(b['value']-a['value'],2)
+   rows.append([name,n(a['value']),n(b['value']),('+' if change>0 else '')+n(change).replace('-','−')])
+  content=comparison_table(['Индекс',*dates,'±'],rows)
+ return plate_figure(keys,title,unit+' · '+territory,content)
+
+def school_census(keys):
+ cols=[metrics[k]['points'] for k in keys]
+ rows=[[cells[0]['label'],*[p['value'] for p in cells]] for cells in zip(*cols)]
+ rows.append(['Всего',*[sum(p['value'] for p in col) for col in cols]])
+ return plate_figure(keys,'Начальные школы по уездам','Цивильский, Чебоксарский и Ядринский · 1889',comparison_table(['Школы','Цивил.','Чебокс.','Ядрин.'],rows),'school-sheet')
+
+def city_census(keys):
+ columns=[metrics[k] for k in keys]
+ years=sorted({p['period'] for m in columns for p in m['points']})
+ buttons=''.join(f'<button type="button" aria-pressed="{str(y=="2025").lower()}" data-year="{y}">{y}</button>' for y in years if y!='1989')
+ rows=[]
+ for m in columns:
+  values={p['period']:p['value'] for p in m['points']}
+  pct=100*(values['2025']/values['1989']-1)
+  rows.append(f'<tr data-history="{e(json.dumps(values))}"><th scope="row">{e(m["territory"])}</th><td>{n(values["1989"])}</td><td>{n(values["2025"])}</td><td class="{"loss" if pct<0 else "gain"}">{format(pct,"+.1f").replace(".",",").replace("-","−")}%</td></tr>')
+ body=f'<div class="year-list" role="group" aria-label="Год для сравнения с 1989-м">{buttons}</div>'
+ body+='<table class="matrix"><thead><tr><th scope="col">Город</th><th scope="col">1989</th><th scope="col" data-selected>2025</th><th scope="col">К 1989</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
+ return plate_figure(keys,'Численность населения городов','тыс. человек · сравнение с 1989 годом',body,'cities-sheet')
+
+
 def time_figure(keys,title,names,unit,territory,difference=False):
  series=[metrics[k] for k in keys]
+ if keys[0]=='share' and len(keys)>1:
+  series=[dict(m,points=[p for p in m['points'] if int(p['period'])>=1926]) for m in series]
  periods=[pt['period'] for pt in series[0]['points']]
  assert all([pt['period'] for pt in m['points']]==periods for m in series), keys
  assert len({m['unit'] for m in series})==1
+ if len(periods)==2:return two_dates(keys,title,names,unit,territory)
  xs=[stamp(t) for t in periods]
  assert all(a<b for a,b in zip(xs,xs[1:])),keys
  values=[pt['value'] for m in series for pt in m['points']]
@@ -74,9 +129,10 @@ def time_figure(keys,title,names,unit,territory,difference=False):
   axes.append(f'<path class="grid" d="M55 {y}H471"/><text x="49" y="{y+4}" text-anchor="end">{n(number)}</text>')
  if ymin<base<ymax:axes.append(f'<path class="baseline" d="M55 {ordinate(base)}H471"/>')
  tick_ids=[0,len(xs)-1]
- if len(xs)>3 and '–' not in periods[0]:
+ if len(xs)>=3 and '–' not in periods[0]:
   middle=(xs[0]+xs[-1])/2
-  tick_ids.insert(1,min(range(len(xs)),key=lambda i:abs(xs[i]-middle)))
+  mid=min(range(1,len(xs)-1),key=lambda i:abs(xs[i]-middle))
+  if 137<x[mid]<389:tick_ids.insert(1,mid)
  for i in tick_ids:
   anchor='start' if i==0 else 'end' if i==len(xs)-1 else 'middle'
   axes.append(f'<text x="{x[i]}" y="171" text-anchor="{anchor}">{e(period_text(periods[i]))}</text>')
@@ -129,6 +185,12 @@ def fig(key):
  if m['kind']=='time' and len(points)>1:
   return time_figure([key],m['title'],[''],m['unit'],m['territory'])
  if m['kind']=='categories':
+  if len(points)==2:
+   return plate_figure([key],m['title'],m['unit']+' · '+m['territory']+' · '+period_text(points[0]['period']),cells([(p['label'],n(p['value'])) for p in points]))
+  if key.endswith('Change'):
+   rows=sorted(points,key=lambda p:-p['value'])
+   rows=[[p['label'],('+' if p['value']>0 else '')+n(p['value']).replace('-','−')+'%'] for p in rows]
+   return plate_figure([key],m['title'],'Между переписями 2010 и 2021 годов',comparison_table(['Территория','Изменение'],rows))
   maxi=max(t['value'] for t in points)
   shown=points[:7] if key=='sectors' else points
   bars=''.join(f'<div class="bar"><span>{e(t["label"])}</span><span class="track"><i style="width:{t["value"]/maxi*100:.3f}%"></i></span><b>{n(t["value"])}</b></div>' for t in shown)
@@ -161,17 +223,20 @@ def chapter_opening(st, title):
          +ornament(sid,'chapter-sign',viewbox)+'</div>')
 
 albums={
- 'uezdy':['kazanmap','river','rittich','simbmap','people','plan'],
- 'zemlya':['village','oct29','dec29','fair84','institute','landAtlas','school','map28','hops'],
- 'eshelony':['evacSheet','shumerlyaAid','warHospitals','hospital3061','order','press'],
- 'tsekh':['tractor','sewing','admin66','workersSheet','cottonMill','chemicalPhoto','factoryAlbum','bulldozer','cottonSale'],
- 'volga':['quay60','shore','bay87','dam','control','waterLevels','lowWater'],
- 'gorod':['house','town83','street87','firstBuilders','city','cityplan'],
- 'kvartira':['crossing','alatyr94','sheetpreview','aerial','bay','quarterPlan','mono'],
- 'tseny':['chuvashCoin','relayShop','portPhoto','riverPort','transport','streetbus','tractorToday','profile','regionEstimate'],
+ 'uezdy':['river', 'project1829', 'kazanmap', 'rittich', 'simbmap', 'people', 'plan', 'school1912', 'rainTable'],
+ 'zemlya':['village', 'oct29', 'dec29', 'fair84', 'institute', 'landAtlas', 'school', 'map28', 'hops'],
+ 'eshelony':['evacSheet', 'shumerlyaAid', 'warHospitals', 'hospital3061', 'order', 'press'],
+ 'tsekh':['tractor', 'sewing', 'admin66', 'workersSheet', 'cottonMill', 'chemicalPhoto', 'factoryAlbum', 'bulldozer', 'cottonSale'],
+ 'volga':['quay60', 'shore', 'bay87', 'meteors', 'cruise', 'ges22', 'control', 'waterLevels', 'lowWater'],
+ 'gorod':['growth', 'regional', 'station', 'kanashHome', 'house', 'town83', 'street87', 'city', 'firstBuilders'],
+ 'kvartira':['air90', 'cathedral95', 'winter', 'bottles', 'newsstand', 'gagarina', 'waterfront', 'air24', 'alatyr94', 'quarterPlan', 'mono'],
+ 'tseny':['lights', 'pillars', 'walk', 'farmyard', 'relayShop', 'riverPort', 'tractorToday', 'profile', 'regionEstimate'],
 }
 
 comparisons={
+ 'countyRye':(['ryeCheb','ryeTsiv'],'Урожайность ржи',['Чебоксарский','Цивильский'],'пудов с десятины','Уезды Казанской губернии'),
+ 'countyRain':(['rainCheb','rainTsiv'],'Осадки за апрель, май и июнь',['Мариинский Посад','Ковали'],'мм','Метеостанции'),
+ 'urbanRates':(['share','shareRu'],'Доля горожан по переписям',['Чувашия','Россия'],'%','Городское население'),
  'fields':(['cereals','fodder'],'Под зерно и на корм',['Зерновые','Кормовые культуры'],'тыс. га','Все хозяйства Чувашской АССР'),
  'sewingJobs':(['light','foodWorks'],'Лёгкая и пищевая промышленность',['Лёгкая','Пищевая'],'% промышленных рабочих','Чувашская АССР'),
  'telephone':(['phonesUrban','phonesRural'],'Телефонные аппараты',['Город','Село'],'тыс. аппаратов','Чувашская АССР'),
@@ -186,7 +251,7 @@ comparisons={
  'settlements':(['urban','rural'],'Сколько людей жило в городе и селе',['Город','Село'],'тыс. человек','В границах ряда Чувашстата'),
  'vital':(['births','deaths'],'Рождаемость и смертность',['Рождения','Смерти'],'на 1 000 жителей','Чувашия'),
  'unemployment':(['unempCh','unempRu'],'Безработица в годы перехода к рынку',['Чувашия','Россия'],'% рабочей силы','По методологии МОТ'),
- 'sentiment':(['optim','life'],'Как жители оценивали свою жизнь',['Оптимизм','Удовлетворённость жизнью'],'индекс','Чувашия'),
+ 'sentiment':(['optim','life','safe','well'],'Как жители оценивали свою жизнь',['Оптимизм','Удовлетворённость жизнью','Защищённость','Социальное самочувствие'],'индекс','Чувашия'),
  'prices':(['infl','inflRF'],'Годовая инфляция',['Чувашия','Россия'],'% к тому же месяцу годом ранее','Потребительские цены',True),
  'basket':(['food','goods','services'],'Какие покупки дорожали быстрее',['Продовольствие','Непродовольственные товары','Услуги'],'% за год','Чувашия')
 }
@@ -207,6 +272,11 @@ def photo_plate(sid,key,cover=False):
          f'<span class="print-frame"><img src="{e(path)}" width="{width}" height="{height}" alt="" {load}></span>'
          f'<span class="plate-label"><span>{e(caption)}</span><span aria-hidden="true">↗</span></span></button>')
 
+registers={
+ 'schools1889':(school_census,['schoolTs','schoolCh','schoolYa']),
+ 'cityHistory':(city_census,['city'+str(i) for i in range(9)])
+}
+
 def render_spread(sid,block):
  key=block['chart']
  links=[]
@@ -218,7 +288,10 @@ def render_spread(sid,block):
  body=(f'<div class="margin-copy"><h3>{e(block["title"])}</h3><p>{e(block["body"])}</p>{"".join(links)}'
        +(f'<div class="passage-sources">{refs}</div>' if refs else '')+(plate if key else '')+'</div>')
  if key is None:return '<div class="document-spread">'+plate+body+'</div>'
- graphic=time_figure(*comparisons[key]) if key in comparisons else fig(key)
+ if key in registers:
+  renderer,keys=registers[key]
+  graphic=renderer(keys)
+ else:graphic=time_figure(*comparisons[key]) if key in comparisons else fig(key)
  composition={'settlements':' panorama','unitsTotal':' panorama','workers':' reverse',
               'unemployment':' reverse','evacPeople':' register','warJobs':' register'}.get(key,'')
  if block.get('layout'):composition=' '+block['layout']
@@ -227,6 +300,19 @@ def render_spread(sid,block):
 def fold(label,keys):
  return (f'<details class="more"><summary>{e(label)} <small>{len(keys)}</small></summary>'
          f'<div class="plots">{"".join(map(fig,keys))}</div></details>')
+
+timeline=['meteors','air90','cathedral95','winter','bottles','newsstand','gagarina','farmyard','station','kanashHome','cruise','waterfront','walk','pillars','ges22','school1912','air24','lights']
+
+def photo_run():
+ photos=[]
+ for label,key in [('1990-е','meteors'),('2000-е','newsstand'),('2010-е','station'),('2020-е','lights')]:
+  path=media[key]['local']
+  if standalone:
+   with Image.open(R/path) as im:
+    im.thumbnail((620,480));b=BytesIO();im.save(b,'WEBP',quality=80)
+    path='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+  photos.append(f'<button data-context="kvartira" data-timeline="{key}" aria-label="Открыть фотографии · {label}"><img width="340" height="228" loading="lazy" src="{e(path)}" alt="{e(media[key]["title"])}"><span>{label} <i aria-hidden="true">↗</i></span></button>')
+ return f'<section class="filmstrip" id="photos"><h3>Чувашия в четырёх десятилетиях</h3><div>{"".join(photos)}</div></section>'
 
 def cover_weave():
  shares={pt['period']:pt['value'] for pt in metrics['share']['points']}
@@ -259,7 +345,7 @@ chunks=['<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewpo
  '<header class="masthead"><div class="wrap mast"><a class="brand" href="#top">'+cover+'<span>Long story short.</span></a><div class="mast-tools">'+csv_link+'<a href="#references">Источники ↓</a></div></div></header>',
  '<main id="top"><div class="jacket"><div class="book-cover wrap"><div class="cover-text"><p class="ey">Статистическая книга &nbsp; / &nbsp; 1870–2026</p><h1>Чувашия<br><em>экономическая</em></h1>'
  '<p class="cover-lead">Сколько земли приходилось на крестьянский двор? Что везли по Волге? Под какой процент в Чувашии берут ипотеку?</p>'
- f'<div class="book-count"><a href="#uezdy">8 глав ↓</a><button type="button" class="open-directory" aria-haspopup="dialog">{len(metrics)} показателя ↗</button><span>{n(count)} наблюдений</span></div></div>'
+ f'<div class="book-count"><a href="#uezdy">8 глав ↓</a><button type="button" class="open-directory" aria-haspopup="dialog">{len(metrics)} показателей ↗</button><span>{n(count)} наблюдений</span></div></div>'
  '<div class="cover-photo">'+photo_plate('uezdy','river',True)+'</div></div></div>',
  '<div class="strip"><div class="wrap rail"><nav aria-label="Главы">']
 for sid,label in zip(order,short):chunks.append(f'<a href="#{sid}">{label}</a>')
@@ -275,13 +361,14 @@ for sid in order:
  # Keep related series together in print-like facing columns on wide screens.
  for block in st['spreads']:
   key=block['chart']
+  if key=='unemployment':chunks.append(photo_run())
   if key=='settlements':
    chunks.append('<div class="woven">'+photo_plate(sid,'house')+cover_weave()+'</div>')
-  if key in ('grain','prices','vital','stock','mortgages','grp'):
+  if key in ('countyRye','grainHarvest','grain','prices','vital','stock','mortgages','grp'):
    chunks.append('<div class="facing-plots pair-'+key+'">')
   chunks.append(render_spread(sid,block))
-  if key in ('potato','basket','expectancy','hotWater','rates','real'):chunks.append('</div>')
-  if key:used_charts.extend(comparisons[key][0] if key in comparisons else [key])
+  if key in ('countyRain','milk','potato','basket','expectancy','hotWater','rates','real'):chunks.append('</div>')
+  if key:used_charts.extend(registers[key][1] if key in registers else comparisons[key][0] if key in comparisons else [key])
  for label,keys in st.get('extraGroups',[(st['extraLabel'],st['extraCharts'])]):
   if keys:chunks.append(fold(label,keys))
   used_charts.extend(keys)
@@ -290,7 +377,7 @@ assert sorted(used_charts)==sorted(metrics),set(metrics).symmetric_difference(us
 chunks.append('<section class="source-list" id="references"><div><h2>Источники</h2><p class="data-links">'+search+csv_link+'</p></div><div class="shelves">')
 recent=set(stories['tseny']['sources'])-{'riverPort'}
 historical=set(['rit','kazan','simb','sov','pop','pop21','housing','mono','hops','border','museum','water','sevenYear','warLabour','warFinance','farmWomen','imperialLand','countyTrade'])
-historical.update(['labour','demog','housing25'])
+historical.update(['ruralStudy','soil','land90','towns25','district21','ruUrban','ruUrban21','labour','demog','housing25'])
 recent.update(['mort24','mort25','mort26'])
 for label,ids in [('Переписи, сборники и исследования',historical),
                   ('Архивы, местная пресса и история предприятий',set(sources)-historical-recent),
@@ -317,14 +404,14 @@ chunks.append("""</div></section></div></main>
     <div id="visual"><div class="plate" id="plate"><img id="photo" alt=""></div>
      <button id="zoom" type="button" aria-pressed="false">Увеличить</button>
      <p id="image-failure" hidden>Иллюстрация доступна по ссылке на оригинал.</p></div>
-    <div class="record-notes"><p id="annotation"></p><p id="credit"></p>
-     <div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="rights" target="_blank" rel="noopener"></a></div>
+    <div class="record-notes" id="notes"><button id="hide-notes" type="button" aria-label="Скрыть сведения">×</button><p id="annotation"></p><p id="credit"></p>
+     <div class="folio-sources"><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a><a id="map-ref" hidden target="_blank" rel="noopener">Данные ↗</a><a id="rights" target="_blank" rel="noopener"></a></div>
     </div>
    </article>
   </div>
   <footer class="folio-foot">
    <button id="index-toggle" type="button" aria-expanded="false" aria-controls="album-index">Все материалы</button>
-   <span id="counter" aria-live="polite"></span>
+   <button id="info" type="button" aria-label="Об иллюстрации и правах" aria-controls="notes" aria-expanded="false">i</button><span id="counter" aria-live="polite"></span>
    <div class="folio-nav"><button id="prev" type="button" aria-label="Предыдущий материал">←</button><button id="next" type="button" aria-label="Следующий материал">→</button></div>
   </footer>
  </div>
@@ -342,9 +429,9 @@ used={k for keys in albums.values() for k in keys};items={}
 for k in sorted(used):
  m=dict(media[k])
  if standalone and m['local']:
-  im=Image.open(R/m['local']);im.thumbnail((1500,1250));b=BytesIO();im.save(b,'WEBP',quality=78);m['local']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+  im=Image.open(R/m['local']);im.thumbnail((2170,2400) if m["kind"]=="Карта" else (1700,1540));b=BytesIO();im.save(b,'WEBP',quality=78);m['local']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
  items[k]=m
-chunks.extend(['<script>const items=',json.dumps(items,ensure_ascii=False),',albums=',json.dumps(albums),';\n',(R/'book-context.js').read_text(),'</script></body></html>'])
+chunks.extend(['<script>const items=',json.dumps(items,ensure_ascii=False),',albums=',json.dumps(albums),',timeline=',json.dumps(timeline),';\n',(R/'book-context.js').read_text(),'</script></body></html>'])
 output=standalone or R/'index.html'
 page=''.join(chunks)
 if not standalone:

@@ -319,7 +319,7 @@ figure table thead th {background:var(--wash)}
  .panorama .legend {display:grid;gap:6px}
  .panorama .time-plot {grid-area:1/2/span 3/3}
  .panorama .period-control {grid-area:4/2}
- .panorama .chart-note {grid-area:5/1/6/-1}
+ .panorama .chart-notes {grid-area:5/1/6/-1}
  .panorama figure details {grid-area:6/1/7/-1}
  .chapter .panorama .margin-copy {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr);gap:3px 26px;padding-inline:clamp(16px,2.4vw,36px)}
  .panorama .margin-copy h3 {grid-column:1;grid-row:1 / span 4}
@@ -565,13 +565,7 @@ body:has(#directory[open]) {overflow:hidden}
  .facing-plots .spread {display:flex;flex-direction:column;gap:0}
  .facing-plots .spread-figure {width:100%}
  .facing-plots .margin-copy {flex:1;width:100%}
- .facing-plots .time-chart>h3 {min-height:2.26em}
- .pair-mortgages .time-chart>h3,.pair-stock .time-chart>h3 {min-height:1.15em}
- .facing-plots .reading {min-height:3em;align-content:start}
- .pair-grain .reading,.pair-grp .reading {min-height:1.6em}
- .facing-plots .unit {min-height:2.7em}
  .facing-plots .spread+.spread {position:relative;border-left:0;padding-left:0}
- .chapter-intro+.spread:not(.panorama,.register) .margin-copy h3,.reverse .margin-copy h3 {border-top:2px solid var(--red);padding-top:13px!important}
 }
 @media(max-width:980px) {
  .rail {gap:12px}
@@ -674,8 +668,6 @@ body:has(#directory[open]) {overflow:hidden}
  .matrix th:first-child {max-width:32cqw}
  .number-pair span {font-size:13px}
 }
-.chapter .spread[data-plot="literacy97"] .margin-copy .photo-link img {max-height:230px}
-.chapter .spread[data-plot="works1900"] .margin-copy .photo-link img {max-height:260px}
 @media (max-width:520px) {
  .chapter .bar {grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-block:5px}
  .chapter .bar .track {grid-area:2/1/3/3;height:5px}
@@ -760,4 +752,169 @@ body:has(#directory[open]) {overflow:hidden}
 @container(max-width:420px) {
  .school-sheet thead th {font-size:clamp(10px,3.2cqw,13px);padding-inline:1px}
  .school-sheet th:first-child {max-width:23cqw}
+}
+
+/* Ритм книжных разворотов. Иллюстрация и текст могут меняться местами. */
+.chapter>.spread:is(.plate-spread,.illustrated,.commented) {
+ align-items:center;
+ column-gap:clamp(28px,4vw,56px);
+ row-gap:18px;
+ padding-top:clamp(22px,2.4vw,34px);
+ margin-top:clamp(24px,2.6vw,38px)
+}
+.chapter>.spread:has(figure details[open]) {align-items:start}
+.spread>.photo-link,.spread .margin-copy {min-width:0}
+.chapter .spread .margin-copy p:last-child {margin-bottom:0}
+.chapter .spread .margin-copy p {text-wrap:pretty}
+.chapter .spread .plate-label {text-wrap:pretty;gap:8px;padding:8px 0 0}
+.chapter .spread .photo-link:is(:hover,:focus-visible) .plate-label {text-decoration:none}
+.chapter .spread .photo-link:is(:hover,:focus-visible) .plate-label span:first-child {text-decoration:underline;text-underline-offset:3px}
+.chapter .spread .plate-label span+span {flex:none}
+.chapter .plate-spread .entry>figure>h3 {
+ font:400 clamp(27px,2.6vw,38px)/1.12 var(--book-serif);
+ letter-spacing:-.032em;text-wrap:balance
+}
+.plate-spread .unit {margin:9px 0 0;line-height:1.32}
+.chapter .plate-spread .margin-copy {margin-top:16px;font-size:clamp(16px,1.34vw,18px)}
+.plate-spread .margin-copy p {line-height:1.45}
+.plate-spread .photo-link img {width:100%;height:auto;max-height:none;object-fit:contain}
+.plate-spread .bars {margin-block:18px 0}
+.plate-spread .bar b {min-width:2.5ch}
+.plate-spread figure details {margin-top:12px}
+.number-pair {gap:0;position:relative;margin:19px 0 0;padding:13px 0 17px;border-block:1px solid var(--line)}
+.number-pair>div {border:0;padding:0;min-width:0}
+.number-pair>div+div {padding-left:clamp(16px,5cqw,35px)}
+.number-pair span {font-weight:620;font-variant-numeric:lining-nums tabular-nums}
+.number-pair strong {margin-top:5px;font-size:clamp(43px,11cqw,62px);font-variant-numeric:lining-nums;letter-spacing:-.038em}
+.number-pair::before,.number-pair::after {content:"";position:absolute;left:50%;top:50%;pointer-events:none}
+.number-pair::before {width:1px;height:76%;background:var(--line);transform:translateY(-50%)}
+.number-pair::after {width:7px;height:7px;background:var(--red);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 4px var(--paper)}
+.pair-note {margin:11px 0 6px;font-size:16px}
+.chapter .illustrated .margin-copy {font-size:clamp(16px,1.26vw,17px)}
+.chapter .illustrated .margin-copy p {line-height:1.44}
+.chapter .illustrated .margin-copy .photo-link {margin:0 0 14px;max-width:none}
+.chapter .illustrated .margin-copy img {max-height:clamp(204px,18vw,256px);object-position:center}
+.chapter .illustrated .margin-copy .photo-kazanmap img {object-fit:contain;background:var(--wash)}
+.chapter .spread .margin-copy .exhibit-link {display:inline-flex;vertical-align:top;max-width:100%;margin-right:14px;padding-block:5px}
+.chapter .spread .margin-copy .exhibit-link:last-child {margin-right:0}
+.chapter .commented .margin-copy h3 {text-wrap:balance}
+.chapter .commented.register .margin-copy {padding:clamp(14px,1.5vw,22px)}
+@media(min-width:861px) {
+ .chapter>.spread:is(.illustrated,.commented) {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .chapter>.spread.verso {grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+ .chapter>.spread.verso>.spread-figure {grid-area:1/2}
+ .chapter>.spread.commented:has(.number-pair),.chapter>.spread.register {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chapter>.spread.illustrated:has(.exhibit-link) {grid-template-columns:minmax(0,1.72fr) minmax(0,1fr)}
+ .chapter>.spread.illustrated.verso:has(.exhibit-link) {grid-template-columns:minmax(0,1fr) minmax(0,1.72fr)}
+ .chapter>.spread.commented:not(.register) .margin-copy h3::before {
+  content:"";display:block;width:40px;height:2px;background:var(--red);margin-bottom:16px
+ }
+}
+@media(min-width:741px) {
+ .chapter>.spread.plate-spread {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chapter>.spread.plate-spread.verso>.entry {grid-area:1/2}
+}
+@media(min-width:741px) and (max-width:860px) {
+ .chapter .spread.illustrated .margin-copy:has(.photo-link) {grid-template-columns:1fr 1fr}
+ .chapter .spread.illustrated .margin-copy .photo-link {margin:0}
+}
+@media(max-width:860px) {
+ .chapter>.spread.commented {row-gap:12px}
+ .chapter>.spread.commented .margin-copy {max-width:58ch}
+ .chapter>.spread.illustrated {row-gap:14px}
+}
+@media(max-width:740px) {
+ .chapter>.spread.plate-spread {row-gap:15px}
+ .chapter .plate-spread .entry>figure>h3 {font-size:clamp(25px,6.6vw,31px)}
+ .chapter .illustrated .margin-copy img {max-height:clamp(225px,65vw,344px)}
+ .number-pair {margin-top:15px;padding-block:10px 12px}
+ .number-pair strong {font-size:clamp(39px,12cqw,54px)}
+ .chapter .spread .margin-copy .exhibit-link {padding-block:8px;margin-right:8px}
+}
+
+/* Высоту заголовков, легенд и примечаний задаёт более длинная колонка. */
+@media(min-width:861px) {
+ @supports (grid-template-rows:subgrid) {
+  .chapter .facing-plots {grid-template-rows:repeat(7,auto);align-items:stretch;row-gap:0}
+  .chapter .facing-plots .spread,.facing-plots .spread-figure,.facing-plots .time-chart {
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:0;align-items:stretch
+  }
+  .chapter .facing-plots .spread {grid-row:1/8}
+  .chapter .facing-plots .spread:first-child {grid-column:1}
+  .chapter .facing-plots .spread:last-child {grid-column:2}
+  .facing-plots .spread-figure,.facing-plots .time-chart {grid-row:1/8}
+  .facing-plots .time-chart>* {align-self:start}
+  .facing-plots .time-chart>h3 {grid-row:1}
+  .facing-plots .unit {grid-row:2}
+  .facing-plots .reading {grid-row:3}
+  .facing-plots .time-plot {grid-row:4}
+  .facing-plots .period-control {grid-row:5}
+  .facing-plots .chart-notes {grid-row:6}
+  .facing-plots .chart-footer {grid-row:7;min-width:0}
+ }
+}
+.chapter .facing-plots .spread .margin-copy {margin-top:12px;padding-top:13px}
+.chapter .facing-plots .margin-copy p {max-width:60ch}
+
+/* Газетная полоса по пропорциям отличается от фотографий. */
+.chapter .spread[data-plot="pressPrice"] .photo-link img {max-height:none;object-fit:contain}
+.chapter .spread[data-plot="pressPrice"] .bar {padding-block:14px}
+.chapter .spread[data-plot="works1900"] .bar {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;line-height:1.26;padding-block:7px}
+@media(min-width:861px) {
+ .chapter>.spread.illustrated[data-plot="pressPrice"] {grid-template-columns:minmax(0,.88fr) minmax(0,1.14fr)}
+ .chapter>.spread.commented.verso:has(.bars,.school-sheet) {grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr)}
+ .commented:has(.bars,.school-sheet) .margin-copy h3 {font-size:clamp(25px,2.4vw,36px);line-height:1.12}
+ .chapter .commented:not(.register) .bar {padding-block:6px;line-height:1.25}
+ .chapter .facing-plots .time-chart {container-type:normal}
+ .chapter .facing-plots,.chapter .plots {container-type:inline-size}
+ .facing-plots .time-plot text {font-size:clamp(14px,calc(25px - .86cqw),18px)}
+ .facing-plots .reading:has(.legend-item+.legend-item) {display:grid;row-gap:4px}
+ .facing-plots .reading:has(.legend-item+.legend-item) .legend {row-gap:3px}
+ .plots.lead-plot>figure:first-child {grid-column:1/-1}
+ .plots.lead-plot>.time-chart:first-child {
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.68fr);gap:0 25px;align-items:start;
+  grid-template-rows:auto auto 1fr auto auto auto
+ }
+ .plots.lead-plot>.time-chart:first-child .time-plot {grid-area:1/2/span 3/3}
+ .plots.lead-plot>.time-chart:first-child .time-plot text {font-size:clamp(11px,calc(25px - 1.16cqw),16px)}
+ .plots.lead-plot>.time-chart:first-child .period-control {grid-area:4/2}
+ .plots.lead-plot>.time-chart:first-child .chart-notes {grid-area:5/1/6/-1}
+ .plots.lead-plot>.time-chart:first-child details {grid-area:6/1/7/-1}
+ .plots.lead-plot>.time-chart:first-child .legend {display:grid}
+ .plots.lead-plot>.time-chart:first-child .reading {display:grid;gap:8px}
+}
+@media(min-width:741px) and (max-width:1010px) {
+ .chapter>.spread.plate-spread {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+ .chapter>.spread.plate-spread.verso {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ .chapter .plate-spread .entry>figure>h3 {font-size:26px}
+ .plate-spread .number-pair {margin-top:11px;padding-block:10px}
+ .chapter .plate-spread .margin-copy {margin-top:11px}
+ .chapter .plate-spread .margin-copy p {line-height:1.36}
+ .chapter .plate-spread figure details {margin-top:6px}
+}
+@media(max-width:520px) {
+ .chapter .spread[data-plot="works1900"] .bar {grid-template-columns:minmax(0,1fr) auto}
+ .chapter .spread[data-plot="pressPrice"] .bar {padding-block:7px}
+}
+
+/* При раскрытии дополнительных рядов у каждой пары общие строки для подписей и осей. */
+@media(min-width:861px) {
+ @supports (grid-template-rows:subgrid) {
+  .plots:not(:has(>figure:not(.time-chart))) {row-gap:0}
+  .plots:not(:has(>figure:not(.time-chart)))>figure {padding-bottom:24px}
+  .plots:not(:has(>figure:not(.time-chart)))>.time-chart:not(.lead-plot>:first-child) {
+   display:grid;grid-template-rows:subgrid;grid-row:span 7;grid-template-columns:minmax(0,1fr);
+   container-type:normal;align-items:start;gap:0
+  }
+  .plots:not(:has(>figure:not(.time-chart)))>.time-chart:not(.lead-plot>:first-child) .time-plot text {
+   font-size:clamp(14px,calc(25px - .86cqw),18px)
+  }
+ }
+ .plots>figure:has(>.number-pair,>.big):not(:has(details[open])) {align-self:center}
+}
+@media(min-width:741px) and (max-width:980px) {
+ .chapter>.spread.plate-spread[data-plot="works1900"] {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .chapter>.spread.plate-spread[data-plot="works1900"] .bar {font-size:15px;line-height:1.13;padding-block:6px;gap:6px}
+ .chapter>.spread.plate-spread[data-plot="works1900"] .bar b {min-width:1ch}
+ .chapter .illustrated .margin-copy img {max-height:172px}
 }

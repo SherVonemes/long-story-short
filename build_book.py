@@ -48,10 +48,10 @@ def source_table(key):
          f'<div class="scroll-table"><table><thead><tr><th scope="col">Период и категория</th><th scope="col">{e(m["unit"])}</th>{head}</tr>'
          f'</thead><tbody>{"".join(rows)}</tbody></table></div></section>')
 
-def plate_figure(keys,title,unit,content,style=''):
+def plate_figure(keys,title,unit,content,style='',note='',detail=''):
  tables=''.join(source_table(k) for k in keys)
  return (f'<figure class="register-figure {style}"><h3>{e(title)}</h3><div class="unit">{e(unit)}</div>'
-         f'{content}<details><summary>Таблица и источники</summary>{tables}</details></figure>')
+         f'{content}{note}<details><summary>Таблица и источники</summary>{detail}{tables}</details></figure>')
 
 def cells(rows):
  return '<div class="number-pair">'+''.join(f'<div><span>{e(label)}</span><strong>{e(value)}</strong></div>' for label,value in rows)+'</div>'
@@ -62,7 +62,8 @@ def comparison_table(head,rows):
     (f'<th scope="row">{e(v)}</th>' if i==0 else f'<td>{e(v)}</td>') for i,v in enumerate(r))+'</tr>'
  return '<table class="matrix"><thead>'+row(head,'th')+'</thead><tbody>'+''.join(row(r) for r in rows)+'</tbody></table>'
 
-def two_dates(keys,title,names,unit,territory):
+def two_dates(keys,title,names,unit,territory,note=''):
+ detail=''
  points=[metrics[k]['points'] for k in keys]
  dates=[period_text(p['period']) for p in points[0]]
  if len(keys)==1:
@@ -71,14 +72,16 @@ def two_dates(keys,title,names,unit,territory):
   delta=round(vals[1]-vals[0],2)
   change=('+' if delta>0 else '')+n(delta).replace('-','−')
   label={'allotment':change+' десятины на двор','womenOnFarms':change+' процентного пункта'}.get(keys[0])
-  if label:content+=f'<p class="pair-note">{label}</p>'
+  if label:
+   if note:detail=f'<p class="pair-note">{label}</p>'
+   else:content+=f'<p class="pair-note">{label}</p>'
  else:
   rows=[]
   for name,(a,b) in zip(names,points):
    change=round(b['value']-a['value'],2)
    rows.append([name,n(a['value']),n(b['value']),('+' if change>0 else '')+n(change).replace('-','−')])
   content=comparison_table(['Индекс',*dates,'±'],rows)
- return plate_figure(keys,title,unit+' · '+territory,content)
+ return plate_figure(keys,title,unit+' · '+territory,content,note=note,detail=detail)
 
 def school_census(keys):
  cols=[metrics[k]['points'] for k in keys]
@@ -100,7 +103,7 @@ def city_census(keys):
  return plate_figure(keys,'Численность населения городов','тыс. человек · сравнение с 1989 годом',body,'cities-sheet')
 
 
-def time_figure(keys,title,names,unit,territory,difference=False):
+def time_figure(keys,title,names,unit,territory,difference=False,*,caption=''):
  series=[metrics[k] for k in keys]
  if keys[0]=='share' and len(keys)>1:
   series=[dict(m,points=[p for p in m['points'] if int(p['period'])>=1926]) for m in series]
@@ -175,18 +178,25 @@ def time_figure(keys,title,names,unit,territory,difference=False):
  controls=(f'<label class="period-control" hidden><span>Выбрать период</span><input type="range" min="0" max="{len(x)-1}" value="{len(x)-1}" '
            f'aria-label="Период графика «{e(title)}»" aria-valuetext="{e(dates[-1])}"></label>')
  note=''.join(f'<p class="chart-note">{e(v)}</p>' for v in sorted(notes))
+ tables=f'<details><summary>Таблица и источники</summary>{"".join(map(source_table,keys))}</details>'
+ footer=f'<div class="chart-footer">{tables}{caption}</div>' if caption else tables
  return (f'<figure class="time-chart" data-chart="{e(json.dumps(payload,ensure_ascii=False,separators=(",",":")))}">'
          f'<h3>{e(title)}</h3><div class="unit">{e(unit)} · {e(territory)} · {e(dates[0])} — {e(dates[-1])}</div>'
          f'{selection}<svg class="time-plot" viewBox="0 0 490 182" role="img" aria-label="{e(title)}">{"".join(axes+marks)}{guide}</svg>'
-         f'{controls}{note}<details><summary>Таблица и источники</summary>{"".join(map(source_table,keys))}</details></figure>')
+         f'{controls}<div class="chart-notes">{note}</div>{footer}</figure>')
 
-def fig(key):
+def fig(key,*,title=None,unit=None,note='',caption=''):
  m=metrics[key];points=m['points']
+ title=title or m['title']
+ unit=unit or ' · '.join([m['unit'],m['territory'],period_text(points[0]['period'])])
  if m['kind']=='time' and len(points)>1:
-  return time_figure([key],m['title'],[''],m['unit'],m['territory'])
+  if len(points)==2 and note:
+   return two_dates([key],title,[],m['unit'],m['territory'],note)
+  return time_figure([key],m['title'],[''],m['unit'],m['territory'],caption=caption)
  if m['kind']=='categories':
   if len(points)==2:
-   return plate_figure([key],m['title'],m['unit']+' · '+m['territory']+' · '+period_text(points[0]['period']),cells([(p['label'],n(p['value'])) for p in points]))
+   suffix='%' if key=='literacy97' else ''
+   return plate_figure([key],title,unit,cells([(p['label'],n(p['value'])+suffix) for p in points]),note=note)
   if key.endswith('Change'):
    rows=sorted(points,key=lambda p:-p['value'])
    rows=[[p['label'],('+' if p['value']>0 else '')+n(p['value']).replace('-','−')+'%'] for p in rows]
@@ -196,8 +206,8 @@ def fig(key):
   bars=''.join(f'<div class="bar"><span>{e(t["label"])}</span><span class="track"><i style="width:{t["value"]/maxi*100:.3f}%"></i></span><b>{n(t["value"])}</b></div>' for t in shown)
   graphic=f'<div class="bars">{bars}</div>'
  else:graphic=f'<p class="big">{n(points[0]["value"])}</p>'
- return (f'<figure><h3>{e(m["title"])}</h3><div class="unit">{e(m["unit"])} · {e(m["territory"])} · {e(period_text(points[0]["period"]))}</div>'
-         f'{graphic}<details><summary>Таблица и источники</summary>{source_table(key)}</details></figure>')
+ return (f'<figure><h3>{e(title)}</h3><div class="unit">{e(unit)}</div>'
+         f'{graphic}{note}<details><summary>Таблица и источники</summary>{source_table(key)}</details></figure>')
 
 
 def ornament(motif, style, viewbox):
@@ -277,6 +287,15 @@ registers={
  'cityHistory':(city_census,['city'+str(i) for i in range(9)])
 }
 
+# Short comparisons and their commentary share one column opposite a full plate.
+plate_titles={
+ 'allotment':('Надельная земля на двор',None),
+ 'literacy97':('Кто умел читать в 1897 году','Жители 9–49 лет · Чебоксарский, Цивильский и Ядринский уезды'),
+ 'works1900':('Заводы и лесопилки','Число предприятий · Чебоксарский уезд, 1900 год')
+}
+facing_pairs={'countyRye':'countyRain','grainHarvest':'milk','grain':'potato','prices':'basket',
+              'vital':'expectancy','stock':'hotWater','mortgages':'rates','grp':'real','telephone':'pupils'}
+
 def render_spread(sid,block):
  key=block['chart']
  links=[]
@@ -285,21 +304,46 @@ def render_spread(sid,block):
   links.append(f'<button type="button" class="exhibit-link" data-context="{sid}" data-exhibit="{e(item)}"><span aria-hidden="true">⊞</span>{e(caption)}</button>')
  refs=' · '.join(source_link(k,sources[k].get('short',sources[k]['title'])) for k in block['refs'])
  plate=photo_plate(sid,block['plate']) if 'plate' in block else ''
- body=(f'<div class="margin-copy"><h3>{e(block["title"])}</h3><p>{e(block["body"])}</p>{"".join(links)}'
-       +(f'<div class="passage-sources">{refs}</div>' if refs else '')+(plate if key else '')+'</div>')
- if key is None:return '<div class="document-spread">'+plate+body+'</div>'
- if key in registers:
+ heading=f'<h3>{e(block["title"])}</h3>'
+ text=f'<p>{e(block["body"])}</p>'
+ more=''.join(links)+(f'<div class="passage-sources">{refs}</div>' if refs else '')
+ if key is None:
+  return f'<div class="document-spread">{plate}<div class="margin-copy">{heading}{text}{more}</div></div>'
+ if plate and key in plate_titles:
+  title,unit=plate_titles[key]
+  note=f'<div class="margin-copy">{text}{more}</div>'
+  graphic=fig(key,title=title,unit=unit,note=note)
+  flip=' verso' if key=='literacy97' else ''
+  return (f'<div class="spread plate-spread{flip}" data-plot="{key}">'
+          f'<div class="spread-figure entry">{graphic}</div>{plate}</div>')
+ if key in facing_pairs or key in facing_pairs.values():
+  # Keep the caption attached to its own table even when the opposite table is open.
+  caption=f'<div class="margin-copy">{text}{more}</div>'
+  graphic=time_figure(*comparisons[key],caption=caption) if key in comparisons else fig(key,caption=caption)
+  return f'<div class="spread facing" data-plot="{key}"><div class="spread-figure">{graphic}</div></div>'
+ if key=='pressPrice':
+  graphic=fig(key,title='Сколько стоила «Красная Чувашия»',unit='Цена в копейках · Чебоксары, 29 декабря 1929 года')
+ elif key in registers:
   renderer,keys=registers[key]
   graphic=renderer(keys)
  else:graphic=time_figure(*comparisons[key]) if key in comparisons else fig(key)
- composition={'settlements':' panorama','unitsTotal':' panorama','workers':' reverse',
-              'unemployment':' reverse','evacPeople':' register','warJobs':' register'}.get(key,'')
- if block.get('layout'):composition=' '+block['layout']
- return f'<div class="spread{composition}" data-plot="{key}"><div class="spread-figure">{graphic}</div>{body}</div>'
+ layout=block.get('layout') or {'settlements':'panorama','unitsTotal':'panorama','workers':'reverse',
+                                 'unemployment':'reverse','evacPeople':'register','warJobs':'register'}.get(key,'')
+ if plate:
+  layout='illustrated'+(' verso' if layout=='reverse' or key=='pressPrice' else '')
+  heading=''
+ elif layout!='panorama':
+  layout='commented'+(' verso' if layout=='reverse' else '')+(' register' if layout=='register' else '')
+ body=f'<div class="margin-copy">{heading}{plate}{text}{more}</div>'
+ return f'<div class="spread {layout}" data-plot="{key}"><div class="spread-figure">{graphic}</div>{body}</div>'
 
 def fold(label,keys):
+ # With an odd number of figures give the opening time series a full-width row.
+ if keys==['nadels','peasantArea','byEstate','teachers02']:
+  keys=['nadels','teachers02','peasantArea','byEstate']
+ lead=' lead-plot' if len(keys)%2 and metrics[keys[0]]['kind']=='time' and len(metrics[keys[0]]['points'])>2 else ''
  return (f'<details class="more"><summary>{e(label)} <small>{len(keys)}</small></summary>'
-         f'<div class="plots">{"".join(map(fig,keys))}</div></details>')
+         f'<div class="plots{lead}">{"".join(map(fig,keys))}</div></details>')
 
 timeline=['meteors','air90','cathedral95','winter','bottles','newsstand','gagarina','farmyard','station','kanashHome','cruise','waterfront','walk','pillars','ges22','school1912','air24','lights']
 
@@ -364,10 +408,10 @@ for sid in order:
   if key=='unemployment':chunks.append(photo_run())
   if key=='settlements':
    chunks.append('<div class="woven">'+photo_plate(sid,'house')+cover_weave()+'</div>')
-  if key in ('countyRye','grainHarvest','grain','prices','vital','stock','mortgages','grp'):
+  if key in facing_pairs:
    chunks.append('<div class="facing-plots pair-'+key+'">')
   chunks.append(render_spread(sid,block))
-  if key in ('countyRain','milk','potato','basket','expectancy','hotWater','rates','real'):chunks.append('</div>')
+  if key in facing_pairs.values():chunks.append('</div>')
   if key:used_charts.extend(registers[key][1] if key in registers else comparisons[key][0] if key in comparisons else [key])
  for label,keys in st.get('extraGroups',[(st['extraLabel'],st['extraCharts'])]):
   if keys:chunks.append(fold(label,keys))

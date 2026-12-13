@@ -1,7 +1,7 @@
 from pathlib import Path
-import argparse,base64,datetime,html,json,math,re
+import argparse,datetime,html,json,math,re
 from PIL import Image
-from io import BytesIO
+from book_edition import render
 R=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description='Собрать статистическую книгу для публикации или автономного чтения.')
 parser.add_argument('--standalone',type=Path,metavar='HTML',help='Встроить иллюстрации и записать отдельный HTML')
@@ -272,9 +272,6 @@ def photo_plate(sid,key,cover=False):
  path=m['local']
  with Image.open(R/path) as im:
   width,height=im.size
-  if standalone:
-   im.thumbnail((980 if cover else 760,730));b=BytesIO();im.save(b,'WEBP',quality=78)
-   path='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
  caption=m['title']+' · '+m['date']
  label='Открыть в архиве. '+caption
  load='fetchpriority="high"' if cover else 'loading="lazy"'
@@ -351,10 +348,6 @@ def photo_run():
  photos=[]
  for label,key in [('1990-е','meteors'),('2000-е','newsstand'),('2010-е','station'),('2020-е','lights')]:
   path=media[key]['local']
-  if standalone:
-   with Image.open(R/path) as im:
-    im.thumbnail((620,480));b=BytesIO();im.save(b,'WEBP',quality=80)
-    path='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
   photos.append(f'<button data-context="kvartira" data-timeline="{key}" aria-label="Открыть фотографии · {label}"><img width="340" height="228" loading="lazy" src="{e(path)}" alt="{e(media[key]["title"])}"><span>{label} <i aria-hidden="true">↗</i></span></button>')
  return f'<section class="filmstrip" id="photos"><h3>Чувашия в четырёх десятилетиях</h3><div>{"".join(photos)}</div></section>'
 
@@ -472,12 +465,9 @@ for keys in albums.values():
 used={k for keys in albums.values() for k in keys};items={}
 for k in sorted(used):
  m=dict(media[k])
- if standalone and m['local']:
-  im=Image.open(R/m['local']);im.thumbnail((2170,2400) if m["kind"]=="Карта" else (1700,1540));b=BytesIO();im.save(b,'WEBP',quality=78);m['local']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
  items[k]=m
 chunks.extend(['<script>const items=',json.dumps(items,ensure_ascii=False),',albums=',json.dumps(albums),',timeline=',json.dumps(timeline),';\n',(R/'book-context.js').read_text(),'</script></body></html>'])
 output=standalone or R/'index.html'
 page=''.join(chunks)
-if not standalone:
- page=page.replace('href="https://shervonemes.github.io/long-story-short/data.csv" download','href="data.csv" download')
-output.write_text(page,encoding='utf-8')
+page=page.replace('href="https://shervonemes.github.io/long-story-short/data.csv" download','href="data.csv" download')
+output.write_text(render(page,R,bool(standalone)),encoding='utf-8')
